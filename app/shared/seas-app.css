@@ -1,13 +1,12 @@
 /* VozAmiga · Capa «Seas» común para las apps (Carmen y Familia)
    Mismo lenguaje visual que la web pública: azul profundo, títulos finos en mayúsculas,
    píldoras con brillo interior coral, barra de cristal centrada y cortinilla entre páginas. */
-@import url('https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@200;300;400;500;600&display=swap');
 
 :root{
-  --f-title:'Clash Display','Fredoka',sans-serif;
+  --f-title:'Outfit','DM Sans',sans-serif;
   --f-text:'DM Sans','Nunito Sans',sans-serif;
-  --f-mono:'JetBrains Mono',monospace;
+  --f-mono:'Outfit','DM Sans',sans-serif; /* etiquetas: misma familia redondeada, sin monoespaciada */
   --sea-1:#0b2a45; --sea-2:#0a1d3a; --sea-3:#08122f; --sea-4:#060a22;
   --glow:inset 0 0 15px 4px var(--coral);
   --sx-line:rgba(255,255,255,.14);
@@ -57,14 +56,43 @@ body.sx ::selection{background:var(--coral);color:#fff}
 .sx-ruler span.now::before,.sx-ruler span.now::after{width:16px;background:var(--coral)}
 @media (max-width:1000px){.sx-rulers{display:none}}
 
-/* Cortinilla entre páginas (idéntica a la de la web) */
-.curtain{position:fixed;inset:0;z-index:300;pointer-events:none;background:var(--sea-3);transform:translateY(100%);display:grid;place-items:center}
-.curtain .c-in{display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;transition:opacity .3s;color:#fff;font-family:var(--f-mono);font-weight:300;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
-.curtain svg{width:64px;height:64px}
-.curtain.enter{transition:transform .7s cubic-bezier(.76,0,.24,1);transform:translateY(0);pointer-events:all}
-.curtain.enter .c-in,.curtain.cover .c-in{opacity:1;transition-delay:.3s}
-.curtain.cover{transform:translateY(0);transition:none}
-.curtain.leave{transition:transform .9s cubic-bezier(.76,0,.24,1) .15s;transform:translateY(-100%)}
+/* ============ Cortinilla entre páginas (web y apps) ============
+   Una franja coral abre paso y el azul profundo entra detrás con el borde curvo;
+   la página que se va se aleja un poco; al llegar, el azul sale por arriba y deja ver la nueva.
+   Al volver atrás, todo va en sentido contrario. */
+.curtain{position:fixed;inset:0;z-index:300;pointer-events:none;background:none!important;transform:none!important;transition:none!important;--dir:1;overflow:hidden}
+.curtain.back{--dir:-1}
+.curtain>.c-lead,.curtain>.c-main{position:absolute;left:0;right:0;top:-14vh;bottom:-14vh;transform:translate3d(0,calc(var(--dir) * 115%),0);will-change:transform}
+.curtain>.c-lead{background:linear-gradient(180deg,#ff9a7f,var(--coral) 40%,#e9603f);border-radius:50% 50% 0 0/14vh 14vh 0 0}
+.curtain>.c-main{background:radial-gradient(60vmax 60vmax at 50% 45%,rgba(255,122,92,.16),transparent 60%),linear-gradient(180deg,var(--sea-1),var(--sea-3) 70%,var(--sea-4));
+  border-radius:50% 50% 0 0/14vh 14vh 0 0;display:grid;place-items:center}
+.curtain.back>.c-lead,.curtain.back>.c-main{border-radius:0 0 50% 50%/0 0 14vh 14vh}
+.curtain.enter{pointer-events:all}
+.curtain.enter>*{transform:translate3d(0,0,0);transition:transform .82s cubic-bezier(.76,0,.24,1),border-radius .82s cubic-bezier(.76,0,.24,1)}
+.curtain.enter>.c-main{transition-delay:.08s}
+.curtain.cover>*{transform:translate3d(0,0,0);transition:none;border-radius:0}
+.curtain.leave>*{transform:translate3d(0,calc(var(--dir) * -115%),0);transition:transform 1s cubic-bezier(.76,0,.24,1),border-radius 1s cubic-bezier(.76,0,.24,1)}
+.curtain.leave>.c-main{transition-delay:.05s;border-radius:0 0 50% 50%/0 0 14vh 14vh}
+.curtain.leave>.c-lead{transition-delay:.2s;border-radius:0 0 50% 50%/0 0 14vh 14vh}
+.curtain.back.leave>.c-main,.curtain.back.leave>.c-lead{border-radius:50% 50% 0 0/14vh 14vh 0 0}
+.curtain .c-in{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:#fff;opacity:0;transform:translateY(24px);transition:opacity .35s,transform .6s var(--ease)}
+.curtain.enter .c-in{opacity:1;transform:none;transition-delay:.45s}
+.curtain.cover .c-in{opacity:1;transform:none;transition:none}
+.curtain.leave .c-in{opacity:0;transform:translateY(calc(var(--dir) * -30px));transition:opacity .3s,transform .5s}
+.curtain .c-logo{position:relative;display:grid;place-items:center;width:74px;height:74px}
+.curtain .c-logo svg{width:54px;height:54px;position:relative;z-index:1}
+.curtain .c-logo::before,.curtain .c-logo::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 14px 3px var(--coral);animation:cPulse 1.6s ease-out infinite}
+.curtain .c-logo::after{animation-delay:.8s}
+@keyframes cPulse{from{transform:scale(.8);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.curtain .c-to{font-family:var(--f-title);font-weight:300;text-transform:uppercase;font-size:clamp(2rem,5vw,4.2rem);line-height:1;letter-spacing:.01em}
+.curtain .c-to:empty{display:none}
+.curtain .c-sub{font-family:var(--f-mono);font-weight:300;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+/* La página que se va se aleja; la que llega sube suavemente */
+html.va-leaving :is(body>main,body>.desk,body>.ftr,body>.git){transition:transform .9s cubic-bezier(.76,0,.24,1),opacity .9s,filter .9s;transform:translate3d(0,-60px,0) scale(.97);opacity:.35;filter:blur(3px)}
+html.va-leaving.va-back :is(body>main,body>.desk,body>.ftr,body>.git){transform:translate3d(0,60px,0) scale(.97)}
+html.va-arriving :is(body>main,body>.desk,body>.ftr,body>.git){transform:translate3d(0,50px,0);opacity:.5}
+html.va-settle :is(body>main,body>.desk,body>.ftr,body>.git){transition:transform 1.2s cubic-bezier(.22,1,.36,1),opacity 1.2s}
+@media (prefers-reduced-motion:reduce){.curtain{display:none}}
 
 /* Entrada suave del contenido tras la cortinilla */
 .sx-in{animation:sxIn 1.1s var(--ease) both}
@@ -77,4 +105,33 @@ body.sx ::selection{background:var(--coral);color:#fff}
   .sx-pill .lbl-l{display:none}
   .sx-logo{font-size:.9rem}
 }
-@media (prefers-reduced-motion:reduce){.sx-in{animation:none}.curtain{display:none}}
+@media (prefers-reduced-motion:reduce){.sx-in{animation:none}}
+
+/* Tipografía: cifras de ancho fijo para relojes y contadores, y etiquetas algo más abiertas */
+html{font-variant-numeric:tabular-nums}
+
+/* Botón «Volver a la web»: claro, con flecha que se desliza */
+.sx-back{display:inline-flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border-radius:51px;color:#fff;text-decoration:none;
+  font-family:var(--f-title);font-weight:400;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;
+  background:rgba(0,0,0,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 4px 12px rgba(0,0,0,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:background .45s var(--ease),box-shadow .45s var(--ease)}
+.sx-back .ab-ico{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;overflow:hidden;position:relative;
+  background:radial-gradient(circle at 35% 30%,#ffb39f,var(--coral) 60%,#e9603f);box-shadow:0 0 18px rgba(255,122,92,.45)}
+.sx-back .ab-ico svg{width:18px;height:18px;transition:transform .5s var(--ease)}
+.sx-back:hover,.sx-back:focus-visible{background:rgba(255,122,92,.16);box-shadow:inset 0 0 14px 3px var(--coral),0 6px 18px rgba(0,0,0,.25)}
+.sx-back:hover .ab-ico svg{animation:abSlide .6s var(--ease)}
+@keyframes abSlide{0%{transform:none}45%{transform:translateX(-140%)}46%{transform:translateX(140%)}100%{transform:none}}
+.sx-back .ab-short{display:none}
+.sx-back.in-phone{display:none}
+.hdr-back{display:none!important}
+@media (max-width:640px){
+  .sx-back{padding-right:5px;gap:0}
+  .sx-back .ab-long{display:none}
+  .sx-back:not(.in-phone) .ab-short{display:none}
+}
+@media (max-width:900px){
+  .sx-back.in-phone{gap:10px;padding-right:12px;display:inline-flex;position:absolute;top:calc(14px + env(safe-area-inset-top));left:16px;z-index:5}
+  .sx-back.in-phone .ab-short{display:inline;padding-right:4px}
+  .hdr-back{display:grid!important;place-items:center;color:#fff}
+  .hdr-back svg{width:18px;height:18px}
+}

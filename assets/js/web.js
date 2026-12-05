@@ -420,30 +420,52 @@
 
   /* ---------- Transición entre páginas (cortinilla) ---------- */
   function curtain() {
+    // Nombre del destino que se muestra en la cortinilla
+    const NAMES = { 'index': 'Inicio', 'como-funciona': 'Cómo funciona', 'planes': 'Planes', 'ayuntamientos': 'Ayuntamientos', 'privacidad': 'Privacidad', 'contacto': 'Contacto', 'carmen': 'Hablar con Carmen', 'familia': 'App de la familia', 'direccion': 'Dirección · CMI' };
+    const nameOf = href => { const parts = href.split('#')[0].split('/').filter(Boolean); let f = (parts.pop() || 'index.html').replace('.html', ''); if (f === 'index' && parts.length && parts[parts.length - 1] !== '..') f = parts.pop(); return NAMES[f] || 'VozAmiga'; };
     const c = document.createElement('div');
     c.className = 'curtain';
-    c.innerHTML = `<div class="c-in">${LOGO}<span class="mono">Siempre al otro lado</span></div>`;
+    c.setAttribute('aria-hidden', 'true');
+    c.innerHTML = `<div class="c-lead"></div><div class="c-main"><div class="c-in"><span class="c-logo">${LOGO}</span><span class="c-to"></span><span class="c-sub">Siempre al otro lado</span></div></div>`;
     document.body.append(c);
-    if (sessionStorage.getItem('va.curtain') && !reduced) {
+    const to = c.querySelector('.c-to');
+    const saved = sessionStorage.getItem('va.curtain');
+    if (saved && !reduced) {
       sessionStorage.removeItem('va.curtain');
+      const [dir, name] = saved.split('|');
+      if (dir === 'back') c.classList.add('back');
+      to.textContent = name || nameOf(location.pathname);
       c.classList.add('cover');
+      document.documentElement.classList.add('va-arriving');
       let done = false;
-      const go = () => { if (done) return; done = true; c.classList.remove('cover'); c.classList.add('leave'); setTimeout(() => c.classList.remove('leave'), 1100); };
-      requestAnimationFrame(() => requestAnimationFrame(go));
-      setTimeout(go, 120); // por si la pestaña no pinta fotogramas todavía
+      const go = () => {
+        if (done) return; done = true;
+        c.classList.remove('cover'); c.classList.add('leave');
+        document.documentElement.classList.add('va-settle'); document.documentElement.classList.remove('va-arriving');
+        setTimeout(() => { c.classList.remove('leave', 'back'); document.documentElement.classList.remove('va-settle'); }, 1400);
+      };
+      setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(go)), 260);
+      setTimeout(go, 420); // por si la pestaña aún no pinta fotogramas
     }
     document.addEventListener('click', e => {
-      const a = e.target.closest('a');
-      if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const a = e.target.closest('a[href]');
+      if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || reduced) return;
       const href = a.getAttribute('href') || '';
-      if (!/\.html(#.*)?$/.test(href) || href.startsWith('http') || reduced) return;
+      if (!/\.html(#.*)?$/.test(href) || /^https?:/.test(href)) return;
+      const here = location.pathname.split('/').pop() || 'index.html';
       if (href.split('#')[0] === here && href.includes('#')) return;
       e.preventDefault();
-      sessionStorage.setItem('va.curtain', '1');
+      const back = a.matches('.back, [data-back]');
+      const name = nameOf(href);
+      sessionStorage.setItem('va.curtain', (back ? 'back' : 'fwd') + '|' + name);
+      to.textContent = name;
+      c.classList.toggle('back', back);
+      document.documentElement.classList.toggle('va-back', back);
+      document.documentElement.classList.add('va-leaving');
       c.classList.add('enter');
-      setTimeout(() => { location.href = href; }, 750);
+      setTimeout(() => { location.href = href; }, 900);
     });
-    window.addEventListener('pageshow', ev => { if (ev.persisted) c.className = 'curtain'; });
+    addEventListener('pageshow', ev => { if (ev.persisted) { c.className = 'curtain'; document.documentElement.classList.remove('va-leaving', 'va-back', 'va-arriving'); } });
   }
 
   /* ---------- Cursor propio + botones magnéticos ---------- */

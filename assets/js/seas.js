@@ -141,7 +141,7 @@
       // De abajo arriba, para que el texto de la siguiente sección suba ya sobre azul
       const out = smooth(clamp((p - .74) / .1));
       const fb = smooth(clamp((p - .72) / .16)), ft = smooth(clamp((p - .8) / .19));
-      if (fb > 0) { const fg = c.createLinearGradient(0, 0, 0, H); fg.addColorStop(0, `rgba(11,42,69,${ft})`); fg.addColorStop(.55, `rgba(11,42,69,${Math.max(ft, fb * .85)})`); fg.addColorStop(1, `rgba(11,42,69,${fb})`); c.fillStyle = fg; c.fillRect(0, 0, W, H); }
+      if (fb > 0) { c.globalCompositeOperation = 'destination-out'; const fg = c.createLinearGradient(0, 0, 0, H); fg.addColorStop(0, `rgba(0,0,0,${ft})`); fg.addColorStop(.55, `rgba(0,0,0,${Math.max(ft, fb * .85)})`); fg.addColorStop(1, `rgba(0,0,0,${fb})`); c.fillStyle = fg; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; } // se borra a transparente: debajo está el mismo fondo que el resto de la página
       // Capas HTML
       if (gate) { const go = clamp(1 - p / .07); gate.style.opacity = go; gate.style.visibility = go < .01 ? 'hidden' : 'visible'; gate.style.transform = `scale(${1 + (1 - go) * .25})`; }
       if (title) { title.style.opacity = clamp((p - .03) / .06) * (1 - out); title.style.transform = `translate3d(0,${(1 - clamp((p - .03) / .1)) * 40 + out * -60}px,0)`; }
@@ -225,5 +225,34 @@
     if (first && !first.querySelector('.coral') && !first.classList.contains('coral')) { const t = first.innerHTML; const m = t.match(/^(\S+)(\s[\s\S]*)?$/); if (m) first.innerHTML = `<span class="coral">${m[1]}</span>${m[2] || ''}`; }
   }
 
-  document.addEventListener('DOMContentLoaded', () => { particles(); scene(); carousel(); subHero(); reveals(); });
+  /* ---------- Flujo continuo al bajar ----------
+     Cada sección entra subiendo y aclarándose, y al salir por arriba se aleja y se desvanece,
+     ligado al scroll (no a un disparo): así no se nota dónde acaba una y empieza la otra.
+     Detrás, unas luces muy suaves cambian de tono y de sitio a lo largo de toda la página. */
+  function flow() {
+    if (reduced) return;
+    const amb = document.createElement('div'); amb.className = 'flow-amb'; amb.setAttribute('aria-hidden', 'true');
+    amb.innerHTML = '<i></i><i></i><i></i>'; document.body.prepend(amb);
+    const secs = $$('main > section, main > .git, .git, .ftr').filter((s, i, a) => a.indexOf(s) === i)
+      .filter(s => !s.matches('.s-scene') && !s.querySelector('.pin-steps, [data-services]') && !s.matches('.pin-steps, [data-services]'));
+    secs.forEach(s => s.classList.add('flow'));
+    let vh = innerHeight; addEventListener('resize', () => { vh = innerHeight; });
+    let last = -1;
+    (function tick() {
+      requestAnimationFrame(tick);
+      const y = scrollY; if (y === last) return; last = y;
+      const docH = Math.max(1, document.documentElement.scrollHeight - vh);
+      amb.style.setProperty('--pp', (y / docH).toFixed(4));
+      for (const s of secs) {
+        const r = s.getBoundingClientRect();
+        if (r.bottom < -vh * .2 || r.top > vh * 1.2) continue;
+        const e = Math.min(1, Math.max(0, (vh - r.top) / (vh * .55)));        // entrada
+        const x = Math.min(1, Math.max(0, (vh * .35 - r.bottom) / (vh * .35))); // salida por arriba
+        s.style.setProperty('--fe', e.toFixed(3));
+        s.style.setProperty('--fx', x.toFixed(3));
+      }
+    })();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => { particles(); scene(); carousel(); subHero(); reveals(); flow(); });
 })();
