@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VozAmiga · Carmen</title>
+<meta name="description" content="Demostración de VozAmiga para la persona mayor: compañía por voz, sin pantallas.">
+<meta name="theme-color" content="#fbf3e6">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="carmen.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="top">
+    <a href="../../index.html" class="brand" aria-label="Volver a la web de VozAmiga">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5C13 5 5 12.4 5 21.6c0 5.3 2.7 10 6.9 13L10 43l9.2-5.2c1.5.3 3.1.5 4.8.5 11 0 19-7.4 19-16.7S35 5 24 5z" fill="#ff7a5c"/><g stroke="#13213f" stroke-width="2.6" stroke-linecap="round"><path d="M16 18.5v6"/><path d="M21 14.5v14"/><path d="M26 17v9"/><path d="M31 15.5v12"/></g></svg>
+      VozAmiga
+    </a>
+    <div class="top-mid">
+      <div class="clock" id="clock">--:--</div>
+      <div class="wx" id="wx" hidden></div>
+    </div>
+    <div class="top-r">
+      <button class="msg-badge" id="msgBadge" hidden aria-label="Mensajes nuevos">✉️ <b id="msgCount">1</b></button>
+      <button class="demo-btn" id="demoBtn" aria-expanded="false" aria-controls="demo">Demo</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <p class="date" id="date"></p>
+    <h1 class="greet" id="greet">Buenos días, Carmen</h1>
+
+    <div class="orb-wrap">
+      <canvas class="viz" id="viz" aria-hidden="true"></canvas>
+      <button class="orb" id="orb" aria-label="Pulse para hablar con VozAmiga">
+        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <span class="core"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M12 20v8"/><path d="M19 14v20"/><path d="M26 18v12"/><path d="M33 12v24"/><path d="M40 20v8"/></g></svg></span>
+      </button>
+    </div>
+    <p class="hint" id="hint">Toque el círculo y hable</p>
+    <button class="hf" id="hf" aria-pressed="false"><span class="sw"><i></i></span> Conversación continua</button>
+
+    <section class="subs" aria-live="polite">
+      <p class="you" id="you"></p>
+      <p class="va" id="va"></p>
+    </section>
+
+    <section class="card-zone" id="card" aria-live="polite"></section>
+
+    <div class="quick" id="quick" aria-label="Frases rápidas">
+      <button data-say="Buenos días">👋 Buenos días</button>
+      <button data-say="¿Me he tomado la pastilla?">💊 La pastilla</button>
+      <button data-say="¿Qué tiempo hace hoy?">⛅ El tiempo</button>
+      <button data-say="Vamos a jugar">🧩 Jugar</button>
+      <button data-say="Llama a Laura">📞 Llamar a Laura</button>
+      <button class="sos" data-say="¡Ayuda!">🆘 ¡Ayuda!</button>
+      <button class="more" id="moreBtn" aria-expanded="false">Más ▾</button>
+    </div>
+    <div class="quick more-list" id="moreList" hidden>
+      <button data-say="¿Tengo mensajes?">✉️ Mensajes</button>
+      <button data-say="¿Qué tengo hoy?">🗓️ Qué tengo hoy</button>
+      <button data-say="Cuénteme un chiste">😄 Un chiste</button>
+      <button data-say="Cuénteme un cuento">📖 Un cuento</button>
+      <button data-say="Dígame un refrán">🗣️ Refranes</button>
+      <button data-say="Una adivinanza">❓ Adivinanza</button>
+      <button data-say="¿Cómo se hacen las migas?">🍳 Una receta</button>
+      <button data-say="Vamos a respirar">🌬️ Respirar</button>
+      <button data-say="Hagamos gimnasia">🤸 Gimnasia</button>
+      <button data-say="Ponme una jota">🎵 Música</button>
+      <button data-say="Cuénteme una curiosidad">💡 Curiosidad</button>
+      <button data-say="He dejado las llaves en el cajón de la entrada">🔑 Guardar llaves</button>
+      <button data-say="¿Dónde he dejado las llaves?">🔎 ¿Y las llaves?</button>
+      <button data-say="Mi nieto Pablo viene el sábado">👦 Mi nieto</button>
+      <button data-say="Hoy estoy un poco triste">🌧️ Estoy triste</button>
+      <button data-say="Me duele la rodilla">🦵 Me duele</button>
+      <button data-say="¿Cuándo es el cumpleaños de Pablo?">🎂 Cumpleaños</button>
+      <button data-say="Buenas noches, me voy a dormir">🌙 Buenas noches</button>
+      <button data-say="¿Quién eres?">🤖 ¿Quién eres?</button>
+      <button data-say="Repítemelo más despacio">🔁 Repetir</button>
+    </div>
+
+    <form class="typebox" id="typebox" autocomplete="off">
+      <input id="typed" placeholder="O escriba aquí lo que diría…" aria-label="Escribir una frase">
+      <button type="submit" aria-label="Enviar">→</button>
+    </form>
+  </main>
+
+  <!-- Pantalla de ayuda -->
+  <div class="sos-screen" id="sos" role="alertdialog" aria-labelledby="sosT" hidden>
+    <div class="pulse"></div>
+    <h2 id="sosT">Ya he avisado a Laura</h2>
+    <p>Tranquila, Carmen. Su hija y nuestro equipo ya lo saben.<br>Enseguida la llaman.</p>
+    <ol class="sos-steps" id="sosSteps"><li class="on">Aviso enviado</li><li>Equipo de bienestar revisando</li><li>Laura avisada</li></ol>
+    <p class="mini" id="sosTime"></p>
+    <button id="sosOk">Estoy bien, gracias</button>
+  </div>
+
+  <!-- Panel de demostración (para la exposición) -->
+  <aside class="demo" id="demo" hidden>
+    <h3>Controles de demostración</h3>
+    <p>Esta pantalla simula lo que Carmen <b>oye</b> en su altavoz. En la vida real no hay pantalla.</p>
+
+    <div class="voice-box">
+      <div class="vb-h"><b>Voz de VozAmiga</b><span class="eng-tag" id="engTag">…</span></div>
+      <label class="full">Motor de voz
+        <select id="engSel">
+          <option value="auto">Automático (la más humana disponible)</option>
+          <option value="grabada">Voz neuronal grabada (sin instalar nada)</option>
+          <option value="servidor">Voz neuronal · servidor local (gratis)</option>
+          <option value="elevenlabs">Voz premium · ElevenLabs (clave propia)</option>
+          <option value="openai">Voz premium · OpenAI (clave propia)</option>
+          <option value="navegador">Voz del navegador</option>
+        </select>
+      </label>
+      <div class="eng-opt" data-eng="servidor">
+        <label class="full">Voz neuronal <span class="srv" id="srvState">…</span><select id="srvVoice"><option value="es-ES-XimenaNeural">es-ES-Ximena ♀</option><option value="es-ES-ElviraNeural">es-ES-Elvira ♀</option><option value="es-ES-AlvaroNeural">es-ES-Alvaro ♂</option></select></label>
+        <small id="srvHelp" hidden></small>
+      </div>
+      <div class="eng-opt" data-eng="elevenlabs">
+        <label class="full">Clave de ElevenLabs <input id="elKey" type="password" autocomplete="off" placeholder="xi-…"></label>
+        <label class="full">ID de voz <input id="elVoice" autocomplete="off" placeholder="EXAVITQu4vr4xnSDxMaL"></label>
+      </div>
+      <div class="eng-opt" data-eng="openai">
+        <label class="full">Clave de OpenAI <input id="oaKey" type="password" autocomplete="off" placeholder="sk-…"></label>
+        <label class="full">Voz <select id="oaVoice"><option>coral</option><option>sage</option><option>shimmer</option><option>nova</option><option>ballad</option><option>alloy</option><option>verse</option><option>ash</option></select></label>
+      </div>
+      <div class="eng-opt" data-eng="navegador">
+        <label class="full">Voz del navegador <select id="voiceSel" aria-label="Voz"></select></label>
+      </div>
+      <label>Velocidad <input type="range" id="rate" min="0.8" max="1.2" step="0.05"><output id="rateO"></output></label>
+      <button id="voiceTest">▶ Probar voz</button>
+      <small id="voiceTip"></small>
+    </div>
+
+    <div class="demo-grid">
+      <button id="simMed">⏰ Simular recordatorio de las 10:00</button>
+      <button id="simMsg">✉️ Simular mensaje de Laura</button>
+      <button id="simSad">📉 Simular 3 días de ánimo bajo</button>
+      <a href="../familia/index.html" target="_blank" rel="noopener">📱 Abrir app de la familia ↗</a>
+      <button id="resetDemo">↺ Reiniciar datos de la demo</button>
+    </div>
+    <div class="privacy-note">
+      <b>Qué se registra:</b> solo indicadores (ánimo, minutos, medicación, juegos, actividades y alertas). <b>Nunca</b> el texto de la conversación.
+      <ul id="log"></ul>
+    </div>
+    <p class="mic-status" id="micStatus"></p>
+  </aside>
+
+  <script src="../shared/data.js"></script>
+  <script src="content.js"></script>
+  <script src="voz.js"></script>
+  <script src="carmen.js"></script>
+</body>
+</html>

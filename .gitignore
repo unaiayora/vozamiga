@@ -1,0 +1,5 @@
+.venv/
+.voz-cache/
+.claude/
+__pycache__/
+*.zip

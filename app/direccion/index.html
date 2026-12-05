@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VozAmiga · Dirección · Cuadro de Mando</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070d1f">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="direccion.css">
+</head>
+<body>
+
+<!-- ============ ACCESO ============ -->
+<section class="gate" id="gate">
+  <div class="gate-grid" aria-hidden="true"></div>
+  <form class="gate-box" id="gateForm" autocomplete="off">
+    <div class="gate-logo"><svg viewBox="0 0 48 48"><path d="M24 5C13 5 5 12.4 5 21.6c0 5.3 2.7 10 6.9 13L10 43l9.2-5.2c1.5.3 3.1.5 4.8.5 11 0 19-7.4 19-16.7S35 5 24 5z" fill="#ff7a5c"/><g stroke="#13213f" stroke-width="2.6" stroke-linecap="round"><path d="M16 18.5v6"/><path d="M21 14.5v14"/><path d="M26 17v9"/><path d="M31 15.5v12"/></g></svg><span>VOZAMIGA<br><b>CONTROL ROOM</b></span></div>
+    <p class="gate-lbl">[ ÁREA RESTRINGIDA · EQUIPO DIRECTIVO ]</p>
+    <h1>Cuadro de Mando Integral</h1>
+    <label for="role">Rol</label>
+    <select id="role" required>
+      <option value="CEO">CEO · Dirección General</option>
+      <option value="CG">Control de Gestión</option>
+      <option value="CFO">CFO · Finanzas</option>
+      <option value="COO">COO · Operaciones y RRHH</option>
+      <option value="CTO">CTO · Tecnología</option>
+      <option value="CMO">CMO · Marketing</option>
+      <option value="DCOM">Dirección Comercial</option>
+      <option value="CSO">CSO · Estrategia</option>
+    </select>
+    <label for="code">Código de equipo</label>
+    <input id="code" type="password" placeholder="•••-••-••••" required>
+    <p class="gate-err" id="gateErr"></p>
+    <button type="submit">Entrar ▸</button>
+    <div class="gate-code">
+      <div><span>CÓDIGO DE EQUIPO (DEMO)</span><b>VOZ-CG-2026</b></div>
+      <button type="button" id="fillCode">Usar código</button>
+    </div>
+    <p class="gate-note">Acceso de demostración para la exposición. La validación ocurre en el navegador: no es un sistema de seguridad real.</p>
+    <a href="../../index.html" class="gate-back">← volver a vozamiga.es</a>
+  </form>
+</section>
+
+<!-- ============ PANEL ============ -->
+<div class="shell" id="shell" hidden>
+  <aside class="side">
+    <div class="side-logo"><svg viewBox="0 0 48 48"><path d="M24 5C13 5 5 12.4 5 21.6c0 5.3 2.7 10 6.9 13L10 43l9.2-5.2c1.5.3 3.1.5 4.8.5 11 0 19-7.4 19-16.7S35 5 24 5z" fill="#ff7a5c"/><g stroke="#13213f" stroke-width="2.6" stroke-linecap="round"><path d="M16 18.5v6"/><path d="M21 14.5v14"/><path d="M26 17v9"/><path d="M31 15.5v12"/></g></svg><span>VozAmiga<small>Control de Gestión</small></span><button class="menu-tg" id="menuTg" type="button" aria-expanded="false" aria-controls="sideNav">Menú <b>▾</b></button></div>
+    <nav class="nav">
+      <button data-tab="resumen" class="on"><i>01</i>Resumen</button>
+      <button data-tab="estrategia"><i>02</i>Estrategia</button>
+      <button data-tab="mapa"><i>03</i>Mapa estratégico</button>
+      <button data-tab="cmi"><i>04</i>CMI</button>
+      <button data-tab="fichas"><i>05</i>Fichas de objetivos</button>
+      <button data-tab="simulador"><i>06</i>Simulador financiero</button>
+      <button data-tab="ops"><i>07</i>Operaciones en vivo<b class="live-dot" id="opsDot" hidden></b></button>
+      <button data-tab="presupuestos"><i>08</i>Presupuestos<em class="new-tag">EDITABLE</em></button>
+      <button data-tab="clientes"><i>09</i>Clientes y captación</button>
+    </nav>
+    <div class="nav-area" id="navArea"></div>
+    <div class="side-foot">
+      <div class="who" id="who"></div>
+      <button id="logout">Cerrar sesión</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><span class="crumb" id="crumb">[ 01 ] RESUMEN</span><h1 id="h1">Resumen de dirección</h1></div>
+      <div class="top-r">
+        <span class="chip sim">DATOS SIMULADOS</span>
+        <div class="tm" title="Máquina del tiempo: ver el CMI en meses anteriores">
+          <button class="tm-play" id="tmPlay" aria-label="Reproducir evolución">▶</button>
+          <input type="range" id="tmRange" min="3" max="14" value="14" aria-label="Mes que se muestra">
+          <span class="chip" id="mesChip">MES 14 DE OPERACIÓN</span>
+        </div>
+        <button class="btn sm" id="reportBtn">⎙ Informe del comité</button>
+        <span class="chip clock" id="clock"></span>
+      </div>
+    </header>
+
+    <!-- 01 RESUMEN -->
+    <section class="tab on" id="t-resumen">
+      <div class="sem-row" id="semRow"></div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="two-col">
+        <div class="panel"><div class="p-h"><b>Alertas de desviación</b><span id="devCount"></span></div><ul class="devs" id="devs"></ul></div>
+        <div class="panel"><div class="p-h"><b>Usuarios de pago vs. senda al punto muerto</b><span>meta 2.600 · mes 18</span></div><canvas id="chUsers" height="230"></canvas>
+          <p class="note" id="usersNote"></p></div>
+      </div>
+    </section>
+
+    <!-- 02 ESTRATEGIA -->
+    <section class="tab" id="t-estrategia">
+      <div class="mvv">
+        <div class="panel"><span class="lbl">Misión</span><p>Acompañar cada día a las personas mayores que viven solas con una conversación cercana por voz, y dar a sus familias tranquilidad sin invadir su intimidad.</p></div>
+        <div class="panel"><span class="lbl">Visión</span><p>Ser en 2030 la referencia en España en compañía y cuidado preventivo por voz para la tercera edad, y llevarlo a todo el mundo hispanohablante.</p></div>
+        <div class="panel"><span class="lbl">Valores</span><div class="vals"><span>Cercanía</span><span>Respeto a la intimidad</span><span>Accesibilidad</span><span>Prevención</span><span>Confianza</span></div></div>
+      </div>
+      <div class="obj4" id="obj4"></div>
+      <div class="two-col">
+        <div class="panel"><div class="p-h"><b>DAFO</b><span>diagnóstico</span></div><div class="dafo" id="dafo"></div></div>
+        <div class="panel"><div class="p-h"><b>CAME</b><span>acciones</span></div><div class="dafo came" id="came"></div></div>
+      </div>
+      <div class="panel"><div class="p-h"><b>Líneas estratégicas</b><span>justificación</span></div><div class="lines" id="lines"></div></div>
+      <div class="panel"><div class="p-h"><b>Organigrama</b><span>año 1 · 9 socios-directores + 5 contrataciones</span></div><div class="org" id="org"></div></div>
+    </section>
+
+    <!-- 03 MAPA -->
+    <section class="tab" id="t-mapa">
+      <div class="map-legend">
+        <span><i class="sw verde"></i>En meta</span><span><i class="sw ambar"></i>Vigilar</span><span><i class="sw rojo"></i>Fuera de meta</span>
+        <span><i class="ln pen"></i>Penetración</span><span><i class="ln nme"></i>Nuevos mercados</span><span><i class="ln npr"></i>Nuevos productos</span>
+        <span class="prop-tag">PROPUESTA</span><span>objetivo añadido para cumplir 16–22</span>
+      </div>
+      <div class="panel map-wrap"><svg id="map" viewBox="0 0 1240 860" role="img" aria-label="Mapa estratégico de VozAmiga"></svg></div>
+      <p class="note">Se lee de abajo arriba: las personas mejoran los procesos, los procesos satisfacen a los clientes y los clientes dan los resultados. Pasa el ratón por un objetivo para ver su cadena causa-efecto; pulsa para abrir su ficha. <b id="mapCount"></b></p>
+    </section>
+
+    <!-- 04 CMI -->
+    <section class="tab" id="t-cmi">
+      <div class="filters">
+        <div class="seg" id="perspSeg"><button data-p="" class="on">Todas</button><button data-p="F">Financiera</button><button data-p="C">Clientes</button><button data-p="P">Procesos</button><button data-p="A">Aprendizaje</button></div>
+        <label class="mine"><input type="checkbox" id="mine"> Solo mis objetivos (<span id="mineRole"></span>)</label>
+        <button class="btn" id="csv">⇩ Exportar CSV</button>
+      </div>
+      <div class="panel table-wrap"><table class="cmi" id="cmiTable"></table></div>
+      <p class="note">Revisión mensual: si un indicador se pone en rojo, el responsable presenta un plan de mejora (se registra en la ficha).</p>
+    </section>
+
+    <!-- 05 FICHAS -->
+    <section class="tab" id="t-fichas">
+      <div class="fichas">
+        <div class="f-list" id="fList"></div>
+        <div class="panel f-detail" id="fDetail"></div>
+      </div>
+    </section>
+
+    <!-- 06 SIMULADOR -->
+    <section class="tab" id="t-simulador">
+      <div class="sim">
+        <div class="panel sim-ctrl">
+          <div class="p-h"><b>Hipótesis</b><button class="btn sm" id="simReset">Plan del CFO</button></div>
+          <div class="seg full" id="scSeg"><button data-sc="pesimista">Pesimista</button><button data-sc="esperado" class="on">Esperado</button><button data-sc="optimista">Optimista</button></div>
+          <div id="sliders"></div>
+        </div>
+        <div class="sim-out">
+          <div class="kpi-grid k4" id="simKpis"></div>
+          <div class="panel warn-box" id="simWarn" hidden></div>
+          <div class="two-col">
+            <div class="panel"><div class="p-h"><b>Ingresos vs. costes (k€)</b><span>barras = simulación · ◆ = plan CFO</span></div><canvas id="chPL" height="220"></canvas></div>
+            <div class="panel"><div class="p-h"><b>Tesorería mensual (€)</b><span>36 meses</span></div><canvas id="chCash" height="220"></canvas></div>
+          </div>
+          <div class="panel"><div class="p-h"><b>Usuarios vs. usuarios necesarios para cubrir costes</b><span>mensual</span></div><canvas id="chBE" height="150"></canvas></div>
+          <div class="panel table-wrap"><table class="cmi yr" id="simTable"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 PRESUPUESTOS -->
+    <section class="tab" id="t-presupuestos">
+      <div id="presApp"></div>
+    </section>
+
+    <!-- 09 CLIENTES -->
+    <section class="tab" id="t-clientes">
+      <div class="kpi-grid k4" id="ueKpis"></div>
+      <div class="two-col">
+        <div class="panel"><div class="p-h"><b>Embudo de captación</b><span>mes actual · simulado</span></div><div class="funnel" id="funnel"></div></div>
+        <div class="panel"><div class="p-h"><b>Economía unitaria</b><span>mueve las hipótesis</span></div>
+          <div class="gauges"><div class="gauge" id="gLtv"></div><div class="gauge" id="gPay"></div></div>
+          <div id="ueSliders"></div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="panel"><div class="p-h"><b>Canales de captación</b><span>coste por cliente (CAC)</span></div><div class="table-wrap"><table class="cmi" id="chanTable"></table></div></div>
+        <div class="panel"><div class="p-h"><b>Equilibrio del CMI</b><span>puntuación por perspectiva</span></div><canvas id="chRadar" height="250"></canvas></div>
+      </div>
+      <div class="panel"><div class="p-h"><b>Retención por cohortes</b><span>% de clientes que siguen activos · según la tasa de bajas</span></div><div class="cohort" id="cohort"></div></div>
+    </section>
+
+    <!-- 07 OPERACIONES -->
+    <section class="tab" id="t-ops">
+      <div class="kpi-grid k4" id="opsKpis"></div>
+      <div class="two-col">
+        <div class="panel"><div class="p-h"><b>Cola de alertas · equipo de bienestar</b><span>meta &lt; 15 min</span></div><ul class="queue" id="queue"></ul></div>
+        <div class="panel"><div class="p-h"><b>Actividad en directo (anónima)</b><span>solo indicadores</span></div><ul class="stream" id="stream"></ul>
+          <p class="note">Abre la <a href="../carmen/index.html" target="_blank" rel="noopener">app de Carmen</a> y la <a href="../familia/index.html" target="_blank" rel="noopener">app de la familia</a> en otras pestañas: lo que ocurra allí aparece aquí al instante.</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Informe del comité (para imprimir o guardar en PDF) -->
+<section class="report" id="report" aria-hidden="true"></section>
+
+<!-- Modal plan de mejora -->
+<dialog class="modal" id="planModal">
+  <form method="dialog" id="planForm">
+    <span class="lbl" id="planLbl"></span>
+    <h3 id="planH">Plan de mejora</h3>
+    <label>Causa de la desviación<textarea id="planCausa" rows="2" required></textarea></label>
+    <label>Acción correctora<textarea id="planAccion" rows="2" required></textarea></label>
+    <div class="two-f"><label>Responsable<input id="planResp" required></label><label>Fecha de revisión<input id="planFecha" type="date" required></label></div>
+    <div class="m-act"><button value="cancel" formnovalidate class="btn ghost">Cancelar</button><button value="ok" class="btn">Guardar plan</button></div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="../shared/data.js"></script>
+<script src="presupuesto.js"></script>
+<script src="areas.js"></script>
+<script src="direccion.js"></script>
+<script>
+/* Móvil: el menú lateral se pliega en una barra superior con botón «Menú» */
+(function () {
+  var side = document.querySelector('.side'), tg = document.getElementById('menuTg');
+  function set(open) { side.classList.toggle('open', open); tg.setAttribute('aria-expanded', open); tg.querySelector('b').textContent = open ? '▴' : '▾'; }
+  tg.addEventListener('click', function () { set(!side.classList.contains('open')); });
+  side.addEventListener('click', function (e) { if (e.target.closest('[data-tab],[data-goto],.nav-area button,.nav-area a') && matchMedia('(max-width:900px)').matches) { set(false); scrollTo(0, 0); } });
+})();
+</script>
+</body>
+</html>

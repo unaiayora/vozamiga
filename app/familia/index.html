@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VozAmiga Familia</title>
+<meta name="description" content="App de VozAmiga para la familia: bienestar, mensajes, llamadas, alertas y cuidados, sin leer conversaciones.">
+<meta name="theme-color" content="#13213f">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="familia.css">
+</head>
+<body>
+<div class="bg-blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="desk">
+  <aside class="explain">
+    <a href="../../index.html" class="back">← vozamiga.es</a>
+    <span class="tag">[ App de la familia ]</span>
+    <h1>Sabes cómo está.<br><em>Nunca lo que dice.</em></h1>
+    <p>Esta es la app que usa <b>Laura</b>, la hija de Carmen. Todo llega <b>en directo</b> desde el altavoz de Carmen, pero solo como indicadores: nunca se ven las conversaciones.</p>
+    <ul>
+      <li><b>Inicio:</b> anillos de bienestar, llamadas entrantes y actividad de hoy.</li>
+      <li><b>Bienestar:</b> semana, mapa de actividad 24 h × 7 días e informe mensual en PDF.</li>
+      <li><b>Hablar:</b> mensajes que VozAmiga le lee en voz alta y temas para la charla.</li>
+      <li><b>Alertas:</b> en directo, con su estado (detectada → revisada → resuelta).</li>
+      <li><b>Cuidados:</b> agenda, medicación, cumpleaños, familiares y modo oscuro.</li>
+    </ul>
+    <a class="open-carmen" href="../carmen/index.html" target="_blank" rel="noopener">Abrir la app de Carmen en otra pestaña ↗</a>
+    <p class="demo-tip">Prueba: envía un mensaje desde «Hablar» y Carmen lo oirá. Desde Carmen di «llama a Laura» y aquí sonará.</p>
+  </aside>
+
+  <div class="phone" id="phone">
+    <div class="notch"></div>
+
+    <!-- LOGIN -->
+    <section class="screen login" id="login">
+      <div class="login-top">
+        <svg viewBox="0 0 48 48" class="lg"><path d="M24 5C13 5 5 12.4 5 21.6c0 5.3 2.7 10 6.9 13L10 43l9.2-5.2c1.5.3 3.1.5 4.8.5 11 0 19-7.4 19-16.7S35 5 24 5z" fill="#ff7a5c"/><g stroke="#13213f" stroke-width="2.6" stroke-linecap="round"><path d="M16 18.5v6"/><path d="M21 14.5v14"/><path d="M26 17v9"/><path d="M31 15.5v12"/></g></svg>
+        <h2>VozAmiga<br><span>Familia</span></h2>
+      </div>
+      <p class="who-q">¿Quién eres?</p>
+      <div class="who" id="whoList"></div>
+      <form id="pinForm" class="pin" autocomplete="off">
+        <label for="pin">PIN de 4 cifras</label>
+        <input id="pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required>
+        <p class="err" id="pinErr"></p>
+        <button type="submit">Entrar</button>
+        <p class="demo-hint">Demo: PIN <b>2026</b></p>
+      </form>
+    </section>
+
+    <!-- APP -->
+    <section class="screen app" id="app" hidden>
+      <header class="app-hdr">
+        <div class="hdr-row">
+          <div><small id="hello">Hola, Laura</small><h2 id="title">Tu madre hoy</h2></div>
+          <div class="hdr-act">
+            <button class="icon-btn" id="themeBtn" aria-label="Modo oscuro">🌙</button>
+            <button class="me-btn" id="logout" title="Cerrar sesión">L</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="views" id="views">
+        <!-- ============ INICIO ============ -->
+        <div class="view on" id="v-home">
+          <div class="hero-card" id="heroCard">
+            <div class="who-ring" id="whoRing"><span>C</span></div>
+            <div class="hc-txt">
+              <span class="state" id="stLabel">Está bien</span>
+              <p id="stBig">Carmen ha charlado 22 min hoy</p>
+              <small id="stUpd"></small>
+            </div>
+            <div class="mood-face" id="moodFace">🙂</div>
+          </div>
+
+          <div class="incoming" id="incoming" hidden>
+            <div class="ring-av">C<i></i><i></i></div>
+            <div><b id="incT">Carmen quiere hablar contigo</b><small id="incS">Te ha llamado por voz hace un momento</small></div>
+            <div class="inc-act"><button class="ok" id="incOk">📞 Llamar</button><button id="incLater">En 10 min</button></div>
+          </div>
+
+          <div class="quick-act">
+            <a href="tel:600000000" id="qaCall"><span>📞</span>Llamar</a>
+            <button data-go="v-talk"><span>✉️</span>Mensaje</button>
+            <button data-go="v-care"><span>🗓️</span>Agenda</button>
+            <button id="qaReport"><span>📄</span>Informe</button>
+          </div>
+
+          <div class="card rings-card">
+            <svg class="rings" id="rings" viewBox="0 0 120 120" aria-label="Anillos de bienestar de hoy"></svg>
+            <ul class="rings-leg" id="ringsLeg"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-h"><b>Actividad de hoy</b><span class="live-dot">En directo</span></div>
+            <ul class="feed" id="feed"></ul>
+          </div>
+          <div class="priv">🔒 Ves cómo está, nunca lo que dice. Las conversaciones están cifradas.</div>
+        </div>
+
+        <!-- ============ BIENESTAR ============ -->
+        <div class="view" id="v-well">
+          <div class="week-hero">
+            <small>Resumen del lunes</small>
+            <h3 id="weekRange">Semana</h3>
+            <p id="weekTrend"></p>
+            <div class="wh-kpis"><div><b id="moodAvg">–</b><span>ánimo medio</span></div><div><b id="minTot">–</b><span>de charla</span></div><div><b id="wMed">–</b><span>medicación</span></div></div>
+          </div>
+          <div class="card"><div class="card-h"><b>Ánimo</b><span class="leg"><i class="c1"></i>esta semana <i class="c2"></i>anterior</span></div><canvas id="chMood" height="170"></canvas></div>
+          <div class="card"><div class="card-h"><b>Minutos de charla</b><span id="wGames"></span></div><canvas id="chMin" height="150"></canvas></div>
+          <div class="card">
+            <div class="card-h"><b>¿Cuándo habla?</b><span>últimos 7 días</span></div>
+            <div class="heat" id="heat"></div>
+            <div class="heat-leg"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div>
+            <p class="small-note">Rutinas estables = buena señal. Un cambio brusco de horario es uno de los indicadores que mira la IA.</p>
+          </div>
+          <div class="card"><div class="card-h"><b>Qué ha hecho este mes</b><span>actividades</span></div><div class="donut-wrap"><canvas id="chAct" height="190"></canvas></div></div>
+          <button class="big-btn" id="reportBtn">📄 Generar informe mensual (PDF)</button>
+          <p class="sim-note">Historial anterior simulado para la demo. Los datos de hoy son reales de la demo.</p>
+        </div>
+
+        <!-- ============ HABLAR ============ -->
+        <div class="view" id="v-talk">
+          <div class="chat-h"><div class="ring-av sm">C</div><div><b id="chatName">Carmen</b><small>VozAmiga le lee tus mensajes en voz alta</small></div></div>
+          <div class="chat" id="chat"></div>
+          <div class="chips" id="chips">
+            <button>Te llamo esta tarde 📞</button><button>¡Te quiero mucho! ❤️</button><button>¿Has comido bien?</button><button>El domingo vamos a verte</button>
+          </div>
+          <form class="composer" id="composer" autocomplete="off">
+            <input id="msgIn" placeholder="Escribe un mensaje para Carmen…" maxlength="200" aria-label="Mensaje">
+            <button aria-label="Enviar">➤</button>
+          </form>
+          <div class="card">
+            <div class="card-h"><b>Temas para la charla</b><span>la IA los sacará</span></div>
+            <ul class="topics" id="topics"></ul>
+            <form class="add-topic" id="addTopic"><input id="topicIn" placeholder="p. ej. el partido del domingo" required><button>Añadir</button></form>
+          </div>
+          <div class="card">
+            <div class="card-h"><b>Llamadas</b><span>desde el altavoz</span></div>
+            <ul class="calls" id="calls"></ul>
+          </div>
+        </div>
+
+        <!-- ============ ALERTAS ============ -->
+        <div class="view" id="v-alerts">
+          <ul class="alerts" id="alerts"></ul>
+          <div class="priv">Cada alerta de la IA la revisa antes una persona de nuestro equipo de bienestar. Si Carmen dice «¡ayuda!», el aviso es inmediato.</div>
+        </div>
+
+        <!-- ============ CUIDADOS ============ -->
+        <div class="view" id="v-care">
+          <div class="card">
+            <div class="card-h"><b>Agenda de Carmen</b><span>VozAmiga se la recuerda</span></div>
+            <ul class="agenda" id="agenda"></ul>
+            <form class="add-row" id="addAg">
+              <input id="agText" placeholder="p. ej. podólogo" required>
+              <input id="agDay" type="date" required>
+              <input id="agHour" type="time" value="11:00" required>
+              <button>＋</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-h"><b>Medicación y citas</b><span>recordatorios por voz</span></div>
+            <ul class="rems" id="rems"></ul>
+            <form class="add-row" id="addRem">
+              <select id="remType"><option value="med">💊</option><option value="cita">🩺</option></select>
+              <input id="remText" placeholder="p. ej. la vitamina D" required>
+              <input id="remHour" type="time" value="09:00" required>
+              <button>＋</button>
+            </form>
+          </div>
+          <div class="card"><div class="card-h"><b>Cumpleaños</b><span>se los recuerda la víspera</span></div><ul class="bdays" id="bdays"></ul></div>
+          <div class="card"><div class="card-h"><b>Familiares avisados</b><span>máx. 3</span></div><ul class="fams" id="fams"></ul></div>
+          <div class="plan-card"><div><b>Plan Familia</b><span>19,99 €/mes · sin permanencia</span></div><small>Próximo cobro: 1 de enero</small></div>
+          <button class="danger" id="wipe">Borrar todos los datos de Carmen</button>
+        </div>
+      </div>
+
+      <nav class="tabbar">
+        <button data-v="v-home" class="on"><span>🏠</span>Inicio</button>
+        <button data-v="v-well"><span>📈</span>Bienestar</button>
+        <button data-v="v-talk"><span>💬</span>Hablar<i class="badge" id="badgeMsg" hidden>0</i></button>
+        <button data-v="v-alerts"><span>🔔</span>Alertas<i class="badge" id="badge" hidden>0</i></button>
+        <button data-v="v-care"><span>🩺</span>Cuidados</button>
+        <i class="tab-ind" id="tabInd"></i>
+      </nav>
+
+      <!-- Alerta en directo -->
+      <div class="live" id="live" hidden>
+        <div class="live-in">
+          <span class="live-tag">ALERTA EN DIRECTO</span>
+          <h3 id="liveT">Carmen ha pedido ayuda</h3>
+          <p id="liveP"></p>
+          <div class="live-act"><a href="tel:600000000" class="call" id="liveCall">📞 Llamar a mamá</a><button id="liveOk">Ya la he llamado, está bien</button></div>
+        </div>
+      </div>
+
+      <!-- Llamada entrante (pantalla completa) -->
+      <div class="callscreen" id="callscreen" hidden>
+        <small>VozAmiga · llamada por voz</small>
+        <div class="cs-av">C<i></i><i></i><i></i></div>
+        <h3 id="csName">Carmen</h3>
+        <p>quiere hablar contigo</p>
+        <div class="cs-act"><button class="later" id="csLater"><i>⏳</i>En 10 min</button><button class="ok" id="csOk"><i>📞</i>Aceptar</button></div>
+      </div>
+
+      <div class="toast" id="toast" hidden></div>
+    </section>
+  </div>
+</div>
+
+<!-- Informe mensual para imprimir / guardar como PDF -->
+<section class="report" id="report" aria-hidden="true"></section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="../shared/data.js"></script>
+<script src="familia.js"></script>
+</body>
+</html>

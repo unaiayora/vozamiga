@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto y demo · Prueba VozAmiga un mes gratis</title>
+<meta name="description" content="Pide una demostración de VozAmiga o empieza tu mes gratis. Instalación en casa en menos de 48 horas. Teléfono gratuito 900 000 000.">
+<meta name="theme-color" content="#0b1530">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/web.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<main id="main">
+  <section class="hero sub" style="min-height:64svh">
+    <div class="bg"><img src="https://images.unsplash.com/photo-1525599428495-0441bd5c67de?auto=format&fit=crop&w=2200&q=75" alt="Mujer mayor con gafas"></div>
+    <div class="inner">
+      <div><div class="eyebrow" style="margin-bottom:22px">[06] Contacto y demo</div>
+        <h1 class="h-xl"><span class="line"><span>Hablemos.</span></span></h1></div>
+      <div class="side"><p class="scramble" data-scramble>Te llamamos, resolvemos dudas y lo instalamos en 48 h.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="prueba">
+    <div class="wrap two">
+      <div class="sticky-head">
+        <span class="eyebrow">Prueba un mes gratis</span>
+        <h2 class="h-l" style="margin-top:16px">En 3 minutos, listo.</h2>
+        <p class="lead" style="margin-top:20px">Rellena el formulario y te llamamos para concretar el día de instalación. Sin compromiso y sin permanencia.</p>
+        <div style="display:grid;gap:22px;margin-top:40px">
+          <div><div class="eyebrow">Teléfono gratuito</div><a href="tel:+34900000000" class="h-s">900 000 000</a></div>
+          <div><div class="eyebrow">Correo</div><a href="mailto:hola@vozamiga.es" class="h-s">hola@vozamiga.es</a></div>
+          <div><div class="eyebrow">También en</div><p>Farmacias adheridas y servicios sociales de tu ayuntamiento.</p></div>
+        </div>
+      </div>
+      <div>
+        <form class="form dark-form" data-form="#ok-contacto" novalidate>
+          <div class="field"><label for="c-q">Quiero…</label><select id="c-q" name="motivo" required><option value="">Elegir…</option><option>Probar un mes gratis (plan Familia)</option><option>Probar un mes gratis (plan Básico)</option><option>Una demostración en casa</option><option>Información para mi ayuntamiento</option></select><span class="msg"></span></div>
+          <div class="two-f"><div class="field"><label for="c-n">Tu nombre</label><input id="c-n" name="nombre" autocomplete="name" required><span class="msg"></span></div>
+            <div class="field"><label for="c-t">Teléfono</label><input id="c-t" type="tel" name="tel" autocomplete="tel" required><span class="msg"></span></div></div>
+          <div class="field"><label for="c-e">Correo</label><input id="c-e" type="email" name="email" autocomplete="email" required><span class="msg"></span></div>
+          <div class="two-f"><div class="field"><label for="c-p">¿Para quién es?</label><select id="c-p" name="para"><option>Mi madre</option><option>Mi padre</option><option>Mis padres</option><option>Otro familiar</option></select></div>
+            <div class="field"><label for="c-cp">Código postal</label><input id="c-cp" name="cp" inputmode="numeric" maxlength="5"></div></div>
+          <div class="field"><label for="c-m">¿Algo que debamos saber? (opcional)</label><textarea id="c-m" name="msg" rows="3"></textarea></div>
+          <label class="check"><input type="checkbox" required> Acepto la <a href="privacidad.html" style="text-decoration:underline">política de privacidad</a>.</label>
+          <button class="pill solid lg" type="submit" style="justify-self:start">Quiero probarlo <span class="ico">→</span></button>
+          <p class="mono" style="opacity:.5">Demo académica: el formulario no envía ningún dato.</p>
+        </form>
+        <div class="form-ok" id="ok-contacto"><h3>¡Gracias, <span data-name></span>!</h3><p>Te llamaremos en menos de 24 horas para concretar la instalación. Mientras tanto, puedes escuchar cómo suena VozAmiga.</p><a class="pill dark" href="app/carmen/index.html" style="margin-top:20px">Escuchar la demo <span class="ico">↗</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mid">
+    <div class="wrap">
+      <span class="eyebrow">Aplicaciones</span>
+      <h2 class="h-l" style="margin-top:16px">Cada persona, su propia app.</h2>
+      <div class="apps-strip" data-stagger>
+        <a class="app-card c1" href="app/carmen/index.html"><span class="eyebrow" style="color:#d6553a">Para Carmen</span><h3>Habla con VozAmiga</h3><p>Demo de voz: salude, pida un juego de memoria o diga «¡ayuda!».</p><div class="go">Abrir demo <span>→</span></div></a>
+        <a class="app-card c2" href="app/familia/index.html"><span class="eyebrow" style="color:var(--noche)">Para la familia</span><h3>App de Laura</h3><p>Resumen semanal, alertas y recordatorios, sin leer conversaciones.</p><div class="go">Acceso familias <span>→</span></div></a>
+        <a class="app-card c3" href="app/direccion/index.html"><span class="eyebrow">Equipo VozAmiga</span><h3>Área de dirección</h3><p>Acceso restringido al equipo: cuadro de mando y control de gestión.</p><div class="go">Acceso equipo <span>→</span></div></a>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/web.js" defer></script>
+</body>
+</html>

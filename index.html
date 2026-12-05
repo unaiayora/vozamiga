@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VozAmiga · Compañía por voz para mayores que viven solos</title>
+<meta name="description" content="VozAmiga es la compañía diaria por voz para personas mayores que viven solas. Charla con memoria, recordatorios de medicación, detección temprana de tristeza y aviso a la familia, sin pantallas y con total privacidad. Primer mes gratis.">
+<meta name="keywords" content="soledad no deseada, compañía mayores, asistente de voz mayores, teleasistencia, cuidado de padres mayores, detección temprana deterioro cognitivo, Zaragoza, España">
+<meta property="og:title" content="VozAmiga · Siempre al otro lado">
+<meta property="og:description" content="Compañía diaria por voz para tus mayores. Tranquilidad para ti, intimidad para ellos.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1446161543652-83eaa65fddab?auto=format&fit=crop&w=1200&q=75">
+<meta name="theme-color" content="#0b1530">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/web.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"VozAmiga","slogan":"Siempre al otro lado","description":"Compañía diaria por voz con IA para personas mayores que viven solas, con detección temprana y aviso a la familia.","areaServed":"ES","offers":[{"@type":"Offer","name":"Plan Básico","price":"9.99","priceCurrency":"EUR"},{"@type":"Offer","name":"Plan Familia","price":"19.99","priceCurrency":"EUR"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<!-- ============ PRECARGA (brújula de Seas → dial de voz) ============ -->
+<div class="preloader" aria-hidden="true">
+  <div class="dial">
+    <svg viewBox="0 0 400 400">
+      <g class="ticks" stroke="#fbf3e6" stroke-opacity=".35" id="pl-ticks"></g>
+      <circle cx="200" cy="200" r="150" fill="none" stroke="#fbf3e6" stroke-opacity=".12"/>
+      <g class="arc"><circle cx="200" cy="200" r="150" fill="none" stroke="#ff7a5c" stroke-width="2" stroke-dasharray="120 823" stroke-linecap="round"/></g>
+      <circle cx="200" cy="200" r="110" fill="none" stroke="#fbf3e6" stroke-opacity=".08" stroke-dasharray="2 6"/>
+    </svg>
+    <div class="txt">
+      <div class="num">[ <i data-pl-num>00</i> ]</div>
+      <span>Sintonizando voces</span>
+    </div>
+  </div>
+</div>
+
+<button class="sound-btn" type="button" data-sound aria-pressed="false"><span class="bars"><i></i><i></i><i></i><i></i></span><span data-sound-txt>Activar sonido</span></button>
+
+<main id="main">
+  <!-- ============ 01 HERO ============ -->
+  <section class="s-hero" aria-label="Presentación">
+    <div class="slides" data-slides>
+      <img class="on" src="https://images.unsplash.com/photo-1446161543652-83eaa65fddab?auto=format&fit=crop&w=2200&q=75" alt="Mujer mayor sonriendo en su casa" data-cap="08:00 · Buenos días, Carmen">
+      <img src="https://images.unsplash.com/photo-1581579438930-a0269719fde7?auto=format&fit=crop&w=2200&q=75" alt="" data-cap="10:00 · La pastilla de la tensión">
+      <img src="https://images.unsplash.com/photo-1567505599350-70d90e03a41b?auto=format&fit=crop&w=2200&q=75" alt="" data-cap="17:30 · Juego de memoria">
+      <img src="https://images.unsplash.com/photo-1595986630530-969786b19b4d?auto=format&fit=crop&w=2200&q=75" alt="" data-cap="Lunes · Resumen para Laura">
+    </div>
+    <canvas class="wave" data-wave aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="center">
+      <span class="kicker">[ Compañía por voz · España ]</span>
+      <h1 data-hero-title><span class="ln"><span>VozAmiga</span></span><span class="ln tl"><span>Siempre <span style="color:var(--coral)">al otro lado</span></span></span></h1>
+      <p class="sub" data-scramble>Que nunca se sienta sola · Sin pantallas</p>
+      <div class="cta-row">
+        <a href="contacto.html#prueba" class="pill solid lg">Prueba un mes gratis <span class="ico">+</span></a>
+        <a href="app/carmen/index.html" class="pill ghost lg">Escuchar a VozAmiga <span class="ico">↗</span></a>
+      </div>
+    </div>
+    <div class="dots" data-dots></div>
+    <div class="slide-cap" data-slide-cap>08:00 · Buenos días, Carmen</div>
+    <div class="corner c" aria-hidden="true"><span>Desliza para explorar</span><i></i></div>
+    <div class="corner r" aria-hidden="true">41.65° N · 0.88° O<br><b data-live-clock>--:--</b> · Zaragoza</div>
+  </section>
+
+  <!-- ============ 02 INTRO ============ -->
+  <section class="s-intro">
+    <div class="wrap">
+      <span class="eyebrow">01 · Quiénes somos</span>
+      <div class="manifest" style="padding:0;margin-top:34px"><p>Hoy, en algún piso de Zaragoza, una mujer de 80 años aún no ha hablado con nadie. Su hija vive a 300 kilómetros. <span class="coral">VozAmiga</span> está para que ese silencio no dure.</p></div>
+      <div class="cols">
+        <p class="caps">Compañía diaria por voz con inteligencia artificial, diseñada con geriatras y psicólogos. Charla, recuerda y acompaña.</p>
+        <p class="caps" style="color:var(--coral)">Detecta a tiempo la tristeza y el deterioro. Avisa a la familia, que sabe cómo está, pero nunca lo que dice.</p>
+      </div>
+      <div class="media" data-clip>
+        <img src="https://images.unsplash.com/photo-1593100126453-19b562a800c1?auto=format&fit=crop&w=2200&q=75" alt="Persona mayor hablando tranquila en casa" data-parallax loading="lazy">
+        <span class="tag mono">[ Charla con memoria ]</span>
+        <div class="live" data-readout-mini>Ánimo · <b>estable</b><br>Charla hoy · <b>22 min</b><br>Medicación · <b>tomada</b></div>
+      </div>
+      <div class="stats" data-stagger style="margin-top:clamp(60px,8vw,110px)">
+        <div class="stat"><span class="eyebrow">Mayores solos</span><div class="num" data-count="2.1" data-dec="1" data-suf="M">0</div><p>personas de 65 años o más viven solas en España.</p></div>
+        <div class="stat"><span class="eyebrow">Coste anual</span><div class="num" data-count="14141" data-suf="M€">0</div><p>coste estimado de la soledad no deseada en España.</p></div>
+        <div class="stat"><span class="eyebrow">Respuesta</span><div class="num">&lt;15<small>min</small></div><p>para atender cualquier alerta, 24 horas al día.</p></div>
+        <div class="stat"><span class="eyebrow">Pantallas</span><div class="num" data-count="0">0</div><p>Ni botones ni menús. Solo hay que hablar.</p></div>
+      </div>
+      <p class="src">Fuentes: INE, Encuesta Continua de Hogares (2020) · Observatorio Estatal de la Soledad No Deseada (2023)</p>
+    </div>
+  </section>
+
+  <!-- ============ 03 VALORES ============ -->
+  <section class="s-values">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h-l" data-split>Nuestros<br>valores</h2>
+        <p class="lead" style="max-width:40ch">Cinco principios que guían cada conversación, cada alerta y cada decisión del equipo.</p>
+      </div>
+      <div class="v-list" data-values>
+        <div class="v-row" data-img="1446161543652-83eaa65fddab"><span class="n">[ 01 ]</span><h3>Cercanía</h3><p>Una voz cálida que la trata de usted, recuerda a su nieto y le pregunta por sus tomates.</p><span class="arr">→</span></div>
+        <div class="v-row" data-img="1454875392665-2ac2c85e8d3e"><span class="n">[ 02 ]</span><h3>Intimidad</h3><p>Conversaciones cifradas. La familia ve indicadores, nunca frases ni grabaciones.</p><span class="arr">→</span></div>
+        <div class="v-row" data-img="1505685679686-2490cab6217d"><span class="n">[ 03 ]</span><h3>Accesibilidad</h3><p>Sin pantallas, sin botones y sin aprender nada. Solo hay que hablar.</p><span class="arr">→</span></div>
+        <div class="v-row" data-img="1496672254107-b07a26403885"><span class="n">[ 04 ]</span><h3>Prevención</h3><p>Detecta tendencias de tristeza o deterioro antes de que sean graves.</p><span class="arr">→</span></div>
+        <div class="v-row" data-img="1595986630530-969786b19b4d"><span class="n">[ 05 ]</span><h3>Confianza</h3><p>Un equipo de bienestar atiende cada alerta en menos de 15 minutos.</p><span class="arr">→</span></div>
+      </div>
+    </div>
+    <div class="v-float" data-vfloat aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ 04 SERVICIOS (scroll horizontal) ============ -->
+  <section class="s-services" data-services>
+    <div class="pinwrap">
+      <div class="head">
+        <h2>Soledad compleja.<br><span style="color:var(--coral)">Respuesta sencilla.</span></h2>
+        <span class="count"><b data-svc-i>01</b> / 07 · Funciones</span>
+      </div>
+      <div class="track" data-track>
+        <article class="svc" data-cursor="Ver"><img src="https://images.unsplash.com/photo-1581579438930-a0269719fde7?auto=format&fit=crop&w=1100&q=70" alt="" loading="lazy"><span class="num">[ 01 ]</span><span class="plan">Básico</span><h3>Charla con memoria</h3><p>Recuerda nombres, gustos y lo que pasó ayer. Cada día retoma la conversación.</p><span class="say">«¿Vino al final Pablo el domingo?»</span></article>
+        <article class="svc" data-cursor="Ver"><img src="https://images.unsplash.com/photo-1626457610369-14df89c09fdc?auto=format&fit=crop&w=1100&q=70" alt="" loading="lazy"><span class="num">[ 02 ]</span><span class="plan">Básico</span><h3>Recordatorios</h3><p>Medicación, citas médicas y cumpleaños, dichos con calma y confirmados por voz.</p><span class="say">«Son las diez, toca la pastilla de la tensión.»</span></article>
+        <article class="svc" data-cursor="Ver"><img src="https://images.unsplash.com/photo-1567505599350-70d90e03a41b?auto=format&fit=crop&w=1100&q=70" alt="" loading="lazy"><span class="num">[ 03 ]</span><span class="plan">Básico</span><h3>Juegos de memoria</h3><p>Ejercicios cortos de estimulación cognitiva, refranes y adivinanzas.</p><span class="say">«Complete el refrán: a quien madruga…»</span></article>
+        <article class="svc" data-cursor="Ver"><img src="https://images.unsplash.com/photo-1496672254107-b07a26403885?auto=format&fit=crop&w=1100&q=70" alt="" loading="lazy"><span class="num">[ 04 ]</span><span class="plan">Familia</span><h3>Detección temprana</h3><p>Analiza tono, ritmo y pausas a lo largo de los días. Un día malo no dispara nada; una tendencia, sí.</p><span class="say">3 días de ánimo bajo → aviso a Laura</span></article>
+        <article class="svc" data-cursor="Ver"><img src="https://images.unsplash.com/photo-1541194577687-8c63bf9e7ee3?auto=format&fit=crop&w=1100&q=70" alt="" loading="lazy"><span class="num">[ 05 ]</span><span class="plan">Todos</span><h3>«¡Ayuda!» por voz</h3><p>Aviso inmediato a la familia y al equipo de bienestar, que coordina con el 112.</p><span class="say">Respuesta en menos de 15 minutos</span></article>
+        <article class="svc" data-cursor="Ver"><img src="https://images.unsplash.com/photo-1595986630530-969786b19b4d?auto=format&fit=crop&w=1100&q=70" alt="" loading="lazy"><span class="num">[ 06 ]</span><span class="plan">Familia</span><h3>Resumen semanal</h3><p>Cada lunes: ánimo, minutos de charla, medicación y alertas. Sin conversaciones.</p><span class="say">«Tu madre ha estado animada esta semana.»</span></article>
+        <article class="svc" data-cursor="Ver"><img src="https://images.unsplash.com/photo-1758686254593-7c4cd55b2621?auto=format&fit=crop&w=1100&q=70" alt="" loading="lazy"><span class="num">[ 07 ]</span><span class="plan">48 h</span><h3>Altavoz en casa</h3><p>Un técnico lo instala, lo presenta y hace con ella la primera conversación. Con datos móviles si no hay wifi.</p><span class="say">Instalación en menos de 48 horas</span></article>
+        <article class="svc end"><span class="mono">[ Empieza hoy ]</span><h3>Primer mes<br>gratis.</h3><p style="color:var(--noche);margin:0">Sin permanencia. Altavoz gratis con el plan anual.</p><a href="planes.html" class="pill dark lg">Ver planes <span class="ico">→</span></a></article>
+      </div>
+      <div class="bar"><i data-svc-bar></i></div>
+    </div>
+  </section>
+
+  <!-- ============ 05 CÓMO FUNCIONA (esfera de voz) ============ -->
+  <section class="orb-sec" id="como">
+    <div class="wrap">
+      <div style="text-align:center;margin-bottom:40px">
+        <span class="eyebrow">03 · Cómo funciona</span>
+        <h2 class="h-l" style="margin-top:16px" data-split>Hablar.<br>Nada más.</h2>
+      </div>
+      <div class="orb-grid">
+        <div class="steps-col">
+          <div class="step" data-step="0"><span class="eyebrow">01</span><h3>Habla</h3><p>Carmen habla con naturalidad al altavoz. Sin botones.</p></div>
+          <div class="step" data-step="1"><span class="eyebrow">02</span><h3>Conversa</h3><p>La IA responde con voz cálida y recuerda charlas anteriores.</p></div>
+        </div>
+        <div class="orb-stage">
+          <canvas data-orb aria-label="Animación de una esfera de voz" role="img"></canvas>
+          <div class="say"></div>
+          <div class="orb-ctrl"><button data-orb-pause aria-label="Pausar rotación">❚❚</button><span class="mono" style="opacity:.6">[ Esfera de voz VozAmiga ]</span></div>
+        </div>
+        <div class="steps-col r">
+          <div class="step" data-step="2"><span class="eyebrow">03</span><h3>Analiza</h3><p>En segundo plano mide tono, ritmo y palabras a lo largo de los días.</p></div>
+          <div class="step" data-step="3"><span class="eyebrow">04</span><h3>Avisa</h3><p>Si hay riesgo, alerta a la familia o a servicios sociales. Cada lunes, un resumen.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" data-ticker><div class="tk"><span>Charla con memoria</span><span>Recordatorios</span><span>Juegos</span><span>Detección temprana</span><span>¡Ayuda!</span><span>Resumen semanal</span></div></div>
+  <div class="ticker outline" data-ticker data-dir="-1"><div class="tk"><span>Siempre al otro lado</span><span>Sin pantallas</span><span>Privacidad total</span><span>Primer mes gratis</span></div></div>
+
+  <!-- ============ 06 MAPA ============ -->
+  <section class="s-reach">
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow">04 · Dónde estamos</span>
+        <h2 style="margin-top:20px" data-split>Cerca de<br>cada casa,<br><span style="color:var(--coral)">en toda España</span></h2>
+        <p class="lead" style="margin-top:24px">Nacimos en Zaragoza. Empezamos con pilotos en Aragón y crecemos de la mano de familias y ayuntamientos.</p>
+        <div class="reach-stats">
+          <div><b data-count="10">0</b><span>ciudades con pilotos</span></div>
+          <div><b data-count="5">0</b><span>convenios en negociación</span></div>
+          <div><b>48<small style="font-size:1rem"> h</small></b><span>para instalar el altavoz</span></div>
+          <div><b>24/7</b><span>equipo de bienestar</span></div>
+        </div>
+      </div>
+      <div class="map-box" data-map>
+        <div class="map-tip" data-map-tip></div>
+      </div>
+    </div>
+    <div class="wrap"><p class="src" style="margin-top:30px">Mapa ilustrativo. Las ciudades y cifras de los pilotos son simuladas para el proyecto académico.</p></div>
+  </section>
+
+  <!-- ============ 07 SEGURIDAD / PRIVACIDAD ============ -->
+  <section class="s-safety">
+    <div class="bgimg"><img src="https://images.unsplash.com/photo-1454875392665-2ac2c85e8d3e?auto=format&fit=crop&w=2200&q=75" alt="" data-parallax loading="lazy"></div>
+    <div class="wrap">
+      <span class="eyebrow">05 · Privacidad y seguridad</span>
+      <h2 style="margin-top:20px" data-split>Decisiones<br>que protegen</h2>
+      <div class="row">
+        <p class="lead" style="color:var(--crema)">La familia sabe cómo está. <em style="color:var(--coral);font-style:normal">Nunca lo que dice.</em> Solo se guardan indicadores; las conversaciones están cifradas y nadie las lee: ni la familia ni nuestro equipo.</p>
+        <div class="pills3" data-stagger>
+          <div><i>01</i><div><b>Cifrado de extremo a extremo</b><span>Datos alojados en la Unión Europea</span></div></div>
+          <div><i>02</i><div><b>RGPD y AI Act</b><span>Consentimiento del mayor y derecho a borrarlo todo</span></div></div>
+          <div><i>03</i><div><b>Solo indicadores</b><span>Ánimo, actividad y alertas. Nunca frases.</span></div></div>
+        </div>
+      </div>
+      <a class="pill" href="privacidad.html" style="margin-top:40px">Cómo protegemos sus datos <span class="ico">→</span></a>
+    </div>
+  </section>
+
+  <!-- ============ 08 PLANES ============ -->
+  <section class="plans-sec">
+    <div class="wrap" style="text-align:center">
+      <span class="eyebrow">06 · Planes</span>
+      <h2 class="h-l" style="margin-top:16px;color:var(--noche)" data-split>Menos que<br>un café al día.</h2>
+      <div class="plans" style="text-align:left" data-stagger>
+        <div class="plan"><h3>Básico</h3><div class="price">9,99 €<small>/mes</small></div><ul><li>Compañía diaria por voz</li><li>Recordatorios de medicación y citas</li><li>Juegos de memoria</li></ul><a class="pill dark" href="contacto.html#prueba">Empezar <span class="ico">+</span></a></div>
+        <div class="plan rec"><span class="badge">Recomendado</span><h3>Familia</h3><div class="price">19,99 €<small>/mes</small></div><ul><li>Todo lo del plan Básico</li><li>Detección temprana y alertas</li><li>Hasta 3 familiares avisados</li><li>Resumen semanal de bienestar</li></ul><a class="pill solid" href="contacto.html#prueba">Probar 1 mes gratis <span class="ico">+</span></a></div>
+        <div class="plan"><h3>Institucional</h3><div class="price">6 €<small>usuario/mes</small></div><ul><li>Desde 100 usuarios</li><li>Panel de alertas para trabajadores sociales</li><li>Informes de impacto</li></ul><a class="pill dark" href="ayuntamientos.html">Hablar con nosotros <span class="ico">→</span></a></div>
+      </div>
+      <div class="plan-foot"><span>Altavoz 49 € · gratis con plan anual</span><span>Primer mes gratis</span><span>Sin permanencia</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 09 TESTIMONIOS ============ -->
+  <section class="testi">
+    <div class="wrap"><span class="eyebrow">07 · Quienes ya lo usan</span><h2 class="h-l" style="margin-top:16px" data-split>Voces de<br>los pilotos.</h2></div>
+    <div class="testi-track" id="testi"></div>
+    <div class="wrap"><p class="disclaimer">Testimonios ilustrativos creados para el proyecto académico. No corresponden a personas reales.</p></div>
+  </section>
+
+  <!-- ============ 10 FAQ ============ -->
+  <section class="faq">
+    <div class="wrap faq-grid">
+      <div><span class="eyebrow">08 · Preguntas</span><h2 class="h-l" style="margin-top:16px" data-split>Lo que nos<br>preguntan<br>los hijos.</h2></div>
+      <div>
+        <details open><summary>¿Mi madre tiene que aprender a usar algo?</summary><p>No. VozAmiga funciona solo por voz. En menos de 48 horas un técnico instala el altavoz en casa, se lo presenta y hace con ella la primera conversación.</p></details>
+        <details><summary>¿Podré leer o escuchar lo que habla?</summary><p>Nunca. Las conversaciones están cifradas y nadie las lee. Tú recibes indicadores: ánimo, minutos de charla, medicación y alertas.</p></details>
+        <details><summary>¿Y si no tiene wifi en casa?</summary><p>El altavoz puede llevar datos móviles incluidos gracias a nuestro operador asociado.</p></details>
+        <details><summary>¿Qué pasa si dice «¡ayuda!»?</summary><p>El aviso sale al momento a los familiares configurados y a nuestro equipo de bienestar, que coordina con el 112 o con servicios sociales si hace falta.</p></details>
+        <details><summary>¿Sustituye a la teleasistencia?</summary><p>La complementa: la teleasistencia reacciona ante emergencias; VozAmiga acompaña cada día y detecta antes. Podemos integrarnos con tu proveedor.</p></details>
+        <details><summary>¿Hay permanencia?</summary><p>No. El primer mes es gratis y puedes darte de baja cuando quieras. El altavoz es gratis con el plan anual.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11 CONTACTO ============ -->
+  <section class="s-contact">
+    <canvas class="orb-mini" data-orb-mini aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="eyebrow">Siempre al otro lado</span>
+      <h2 style="margin-top:20px" data-split>Hablemos</h2>
+      <div class="row">
+        <p class="lead">Pide una demostración en casa o empieza el primer mes gratis. Si eres un ayuntamiento, te preparamos un piloto a medida.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="pill solid lg" href="contacto.html#prueba">Prueba un mes gratis <span class="ico">+</span></a>
+          <a class="pill ghost lg" href="ayuntamientos.html">Soy un ayuntamiento <span class="ico">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/home.js" defer></script>
+<script src="assets/js/web.js" defer></script>
+</body>
+</html>

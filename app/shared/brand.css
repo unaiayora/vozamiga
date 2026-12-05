@@ -1,0 +1,27 @@
+/* VozAmiga · tokens de marca (diapositiva 25: Identidad visual) */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  /* Paleta oficial */
+  --noche: #13213f;      /* Azul noche · confianza */
+  --noche-2: #0b1530;
+  --noche-3: #1c2e57;
+  --coral: #ff7a5c;      /* Coral · calidez */
+  --coral-2: #ff9a7f;
+  --crema: #fbf3e6;      /* Crema · calma */
+  --crema-2: #f3e6d0;
+  --salvia: #8fb39a;     /* Salvia · salud */
+  --salvia-2: #b9d3bf;
+  --arena: #e8d5b5;
+  --tinta: #1d2333;
+  --gris: #6b7287;
+  --rojo: #e5484d;
+  --ambar: #f2b33d;
+  --verde: #3fa66b;
+
+  --f-title: 'Fredoka', system-ui, sans-serif;
+  --f-text: 'Nunito Sans', system-ui, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
