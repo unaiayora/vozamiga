@@ -5,17 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VozAmiga Familia</title>
 <meta name="description" content="App de VozAmiga para la familia: bienestar, mensajes, llamadas, alertas y cuidados, sin leer conversaciones.">
-<meta name="theme-color" content="#13213f">
+<meta name="theme-color" content="#0b2a45">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="familia.css">
+<link rel="stylesheet" href="../shared/seas-app.css">
+<link rel="stylesheet" href="familia-seas.css">
 </head>
-<body>
-<div class="bg-blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<body class="sx">
+<header class="sx-hdr fam-hdr">
+  <div class="sx-bar">
+    <a href="../../index.html" class="sx-pill back" aria-label="Volver a la web de VozAmiga"><svg class="i-arr" viewBox="0 0 17 17" aria-hidden="true"><circle cx="8.5" cy="8.5" r="8" fill="none" stroke="currentColor"/><path fill="none" stroke="currentColor" d="M5 8.5h6.4M8.6 5.7l2.8 2.8-2.8 2.8"/></svg><span class="lbl-l">Web</span></a>
+    <span class="sx-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5C13 5 5 12.4 5 21.6c0 5.3 2.7 10 6.9 13L10 43l9.2-5.2c1.5.3 3.1.5 4.8.5 11 0 19-7.4 19-16.7S35 5 24 5z" fill="#ff7a5c"/><g stroke="#13213f" stroke-width="2.6" stroke-linecap="round"><path d="M16 18.5v6"/><path d="M21 14.5v14"/><path d="M26 17v9"/><path d="M31 15.5v12"/></g></svg><span><b>Voz</b>Amiga · Familia</span></span>
+    <a href="../carmen/index.html" class="sx-pill" target="_blank" rel="noopener"><span class="lbl-l">Carmen</span><svg class="i-arr" viewBox="0 0 17 17" aria-hidden="true"><circle cx="8.5" cy="8.5" r="8" fill="none" stroke="currentColor"/><path fill="none" stroke="currentColor" d="M5 8.5h6.4M8.6 5.7l2.8 2.8-2.8 2.8"/></svg></a>
+  </div>
+</header>
 <div class="desk">
   <aside class="explain">
-    <a href="../../index.html" class="back">← vozamiga.es</a>
-    <span class="tag">[ App de la familia ]</span>
-    <h1>Sabes cómo está.<br><em>Nunca lo que dice.</em></h1>
+    <span class="tag sx-eyebrow sx-in">App de la familia</span>
+    <h1 class="sx-in d1">Sabes cómo está.<br><em>Nunca lo que dice.</em></h1>
     <p>Esta es la app que usa <b>Laura</b>, la hija de Carmen. Todo llega <b>en directo</b> desde el altavoz de Carmen, pero solo como indicadores: nunca se ven las conversaciones.</p>
     <ul>
       <li><b>Inicio:</b> anillos de bienestar, llamadas entrantes y actividad de hoy.</li>
@@ -24,11 +31,11 @@
       <li><b>Alertas:</b> en directo, con su estado (detectada → revisada → resuelta).</li>
       <li><b>Cuidados:</b> agenda, medicación, cumpleaños, familiares y modo oscuro.</li>
     </ul>
-    <a class="open-carmen" href="../carmen/index.html" target="_blank" rel="noopener">Abrir la app de Carmen en otra pestaña ↗</a>
+    <a class="open-carmen sx-pill" href="../carmen/index.html" target="_blank" rel="noopener">Abrir la app de Carmen <svg class="i-arr" viewBox="0 0 17 17" aria-hidden="true"><circle cx="8.5" cy="8.5" r="8" fill="none" stroke="currentColor"/><path fill="none" stroke="currentColor" d="M5 8.5h6.4M8.6 5.7l2.8 2.8-2.8 2.8"/></svg></a>
     <p class="demo-tip">Prueba: envía un mensaje desde «Hablar» y Carmen lo oirá. Desde Carmen di «llama a Laura» y aquí sonará.</p>
   </aside>
 
-  <div class="phone" id="phone">
+  <div class="phone sx-in d2" id="phone">
     <div class="notch"></div>
 
     <!-- LOGIN -->
@@ -215,5 +222,6 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="../shared/data.js"></script>
 <script src="familia.js"></script>
+<script src="../shared/seas-app.js"></script>
 </body>
 </html>

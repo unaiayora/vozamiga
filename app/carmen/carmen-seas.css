@@ -1,0 +1,89 @@
+/* Carmen · versión «Seas»: el mismo azul profundo, títulos finos y píldoras de la web,
+   manteniendo letra grande y botones amplios para una persona mayor. */
+body.sx{color:#fff}
+.stage{position:relative;z-index:2;padding:clamp(96px,13vh,130px) 20px 60px}
+.sx-hdr .brand{font-size:1.05rem}
+.sx-hdr .msg-badge{font-size:.9rem;padding:.45em .85em;box-shadow:var(--glow);background:rgba(255,122,92,.35)}
+
+/* Lectura tipo instrumento: hora · fecha · tiempo · lugar */
+.readout{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;font-family:var(--f-mono);font-weight:300;font-size:clamp(.78rem,1.2vw,.95rem);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.readout i{width:22px;height:1px;background:rgba(255,255,255,.3)}
+.readout .clock{font-family:var(--f-mono);font-size:1em;font-weight:400;color:var(--coral);letter-spacing:.06em}
+.readout .date{font-size:1em;color:inherit;margin:0}
+.readout .wx{font-family:var(--f-mono);font-size:1em;background:none;padding:0;color:#fff}
+@media (max-width:640px){.readout .geo{display:none}}
+
+.greet{font-family:var(--f-title);font-weight:300;text-transform:uppercase;font-size:clamp(2.4rem,6.4vw,5.4rem);line-height:.98;max-width:18ch;margin-top:6px;letter-spacing:0}
+
+/* Orbe: núcleo coral con dial alrededor (como el dial de la web) */
+.orb-wrap::before{content:'';position:absolute;inset:4%;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(rgba(255,255,255,.28) 0 .4deg,transparent .4deg 6deg);
+  -webkit-mask:radial-gradient(circle,transparent 66%,#000 66.5%,#000 69%,transparent 69.5%);mask:radial-gradient(circle,transparent 66%,#000 66.5%,#000 69%,transparent 69.5%);
+  animation:dial 90s linear infinite}
+.orb-wrap::after{content:'';position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.08);pointer-events:none}
+@keyframes dial{to{transform:rotate(360deg)}}
+.orb .ring{background:transparent;border:1px solid var(--coral);opacity:.35;box-shadow:inset 0 0 30px rgba(255,122,92,.35)}
+.orb .r2{opacity:.45}.orb .r3{opacity:.55}
+.orb .core{background:radial-gradient(circle at 35% 30%,#ffb39f,var(--coral) 55%,#d9543a);box-shadow:0 0 80px -6px rgba(255,122,92,.55),inset 0 0 26px 6px rgba(255,255,255,.18)}
+.orb.listening .ring{background:transparent;border-color:var(--salvia);box-shadow:inset 0 0 30px rgba(143,179,154,.45)}
+.orb.listening .core{box-shadow:0 0 80px -6px rgba(143,179,154,.6),inset 0 0 26px 6px rgba(255,255,255,.18)}
+
+.hint{color:rgba(255,255,255,.72);font-size:1.3rem}
+.hf{background:rgba(0,0,0,.12);box-shadow:0 4px 10px rgba(0,0,0,.15),inset 0 0 0 1px var(--sx-line);color:#fff;backdrop-filter:blur(6px)}
+.hf .sw{background:rgba(255,255,255,.18)}
+.hf.on{box-shadow:0 4px 10px rgba(0,0,0,.15),var(--glow)}
+
+.subs .you{color:rgba(255,255,255,.6)}
+.subs .va{font-family:var(--f-title);font-weight:300;color:#fff;letter-spacing:.005em}
+
+/* Frases rápidas: píldoras grandes con brillo coral */
+.quick{gap:12px}
+.quick button{color:#fff;font-family:var(--f-text);font-weight:500;background:rgba(0,0,0,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  box-shadow:0 4px 10px rgba(0,0,0,.15),inset 0 0 0 1px var(--sx-line);transition:box-shadow .45s var(--ease),background .45s var(--ease),transform .35s var(--ease)}
+.quick button:hover{background:rgba(255,122,92,.22);box-shadow:0 6px 18px rgba(0,0,0,.25),var(--glow);transform:translateY(-2px)}
+.quick .more{background:rgba(255,255,255,.08);color:#fff;font-family:var(--f-mono);font-weight:300;text-transform:uppercase;letter-spacing:.05em;font-size:1rem}
+.quick .sos{background:rgba(229,72,77,.3);color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.15),inset 0 0 15px 4px var(--rojo)}
+.quick .sos:hover{background:rgba(229,72,77,.55);box-shadow:0 6px 18px rgba(0,0,0,.25),inset 0 0 22px 8px var(--rojo)}
+
+.typebox input{color:#fff;background:rgba(0,0,0,.15);border:1px solid var(--sx-line);font-family:var(--f-text)}
+.typebox input::placeholder{color:rgba(255,255,255,.5)}
+.typebox button{background:rgba(255,122,92,.2);color:#fff;box-shadow:var(--glow)}
+
+/* Tarjetas: cristal oscuro */
+.vcard,.vcard.soft{background:rgba(255,255,255,.06);border:1px solid var(--sx-line);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.vcard h3{font-weight:400;letter-spacing:.005em}
+.vcard h3 small,.vcard p{color:rgba(255,255,255,.7)}
+.vc-k{color:var(--coral);font-weight:300}
+.vc-ico{background:rgba(255,122,92,.14);box-shadow:inset 0 0 14px 2px rgba(255,122,92,.45)}
+.vc-ico.warn{background:rgba(242,179,61,.16);box-shadow:inset 0 0 14px 2px rgba(242,179,61,.5)}
+.vcard.night{background:rgba(4,10,30,.55)}
+.vcard.alarm{box-shadow:var(--glow),0 30px 60px -30px rgba(0,0,0,.6)}
+.vcard.joke .reveal,.story .pages p{color:#fff}
+.ing li,.agenda li,.g-dots i{background:rgba(255,255,255,.08);color:#fff}
+.rec-bar,.g-bar{background:rgba(255,255,255,.1)}
+.g-dots i.on{background:var(--coral);color:#fff}
+.g-dots i.ko{background:rgba(229,72,77,.35);color:#fff}
+.g-score{color:var(--coral)}
+
+/* Pantalla de ayuda */
+.sos-screen{background:linear-gradient(180deg,var(--sea-1),var(--sea-4));color:#fff}
+.sos-screen h2{font-weight:300;text-transform:uppercase}
+.sos-screen .pulse{background:radial-gradient(circle at 35% 30%,#ffb39f,var(--coral) 60%,#d9543a)}
+.sos-screen button{background:rgba(0,0,0,.15);color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.2),var(--glow);font-family:var(--f-text)}
+
+/* Panel de demostración */
+.demo{top:92px;background:rgba(6,12,34,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--sx-line);color:#fff}
+.demo h3{font-weight:300;text-transform:uppercase}
+.demo-grid button,.demo-grid a{background:rgba(255,255,255,.06);color:#fff;font-weight:500}
+.voice-box{background:rgba(255,255,255,.05)}
+.voice-box select,.voice-box input{background:rgba(255,255,255,.92);color:var(--noche)}
+.voice-box button{background:rgba(255,122,92,.25);color:#fff;box-shadow:var(--glow)}
+
+@media (max-width:640px){
+  .stage{padding-top:86px}
+  .sx-hdr .brand{font-size:.9rem}
+  .greet{font-size:clamp(2.1rem,10vw,3rem)}
+  .quick button{font-size:1.05rem}
+}
+.top.sx-hdr{padding:0 12px}
+.top.sx-hdr .brand svg{width:30px;height:30px}

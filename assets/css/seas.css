@@ -488,3 +488,8 @@ main,.ftr,.git{position:relative;z-index:1}
 .chip-f.f1{left:-4%!important;top:4%!important}
 .chip-f.f2{right:-8%!important;left:auto!important;top:auto!important;bottom:22%!important}
 .chip-f.f3{left:-2%!important;bottom:4%!important}
+
+/* Transición escena → declaración: la sección siguiente sube por encima del final de la escena */
+.s-scene + .s-clarity{margin-top:-100vh;margin-top:-100svh;position:relative;z-index:2;padding-top:46vh;padding-top:46svh}
+.s-scene + .s-clarity::before{content:"";position:absolute;left:0;right:0;top:0;height:46vh;pointer-events:none;
+  background:radial-gradient(40% 60% at 50% 100%,rgba(255,122,92,.12),transparent 70%)}

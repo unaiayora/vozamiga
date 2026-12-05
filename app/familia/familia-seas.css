@@ -1,0 +1,103 @@
+/* Familia · versión «Seas»: mismo azul profundo, títulos finos en mayúsculas,
+   píldoras con brillo coral y tarjetas de cristal, también dentro del teléfono. */
+.bg-blobs{display:none}
+.desk{position:relative;z-index:2;padding:110px 8vw 40px}
+
+/* Columna explicativa */
+.explain{color:#fff}
+.explain .tag{margin:0 0 18px;color:var(--coral)}
+.explain h1{font-family:var(--f-title);font-weight:300;text-transform:uppercase;font-size:clamp(2.3rem,4vw,3.9rem);line-height:.98;letter-spacing:0}
+.explain h1 em{color:var(--coral)}
+.explain p{color:rgba(255,255,255,.82)}
+.explain b{color:#fff;font-weight:600}
+.explain ul{color:rgba(255,255,255,.78);border-top:1px solid var(--sx-line);padding-top:16px;gap:10px}
+.explain ul li::before{content:'';display:inline-block;width:14px;height:1px;background:var(--coral);vertical-align:middle;margin-right:10px}
+.open-carmen.sx-pill{margin-top:26px;font-weight:300;background:rgba(0,0,0,.1);color:#fff}
+.demo-tip{background:rgba(255,255,255,.05)!important;border:1px solid var(--sx-line);color:rgba(255,255,255,.75)}
+
+/* Teléfono: marco con brillo y paleta profunda */
+.phone{box-shadow:0 0 0 10px #050b1f,0 0 0 11px rgba(255,255,255,.12),0 0 90px -10px rgba(255,122,92,.28),0 60px 100px -30px rgba(0,0,0,.8)}
+.phone.dark{--bg:#0a1d3a;--card:#0f2747;--ink:#fff;--mut:#93a3bf;--line:rgba(255,255,255,.1);
+  background:linear-gradient(180deg,var(--sea-1) 0%,var(--sea-2) 45%,var(--sea-3) 100%)}
+.notch{background:#050b1f}
+.phone.dark .card{background:rgba(255,255,255,.05);border-color:var(--line);box-shadow:0 20px 40px -30px rgba(0,0,0,.7);backdrop-filter:blur(10px)}
+.phone .card-h b,.phone .chat-h b{font-weight:400;letter-spacing:.01em;text-transform:uppercase;font-size:1rem}
+.phone .card-h span{font-family:var(--f-mono);font-weight:300;font-size:.66rem;letter-spacing:.04em;text-transform:uppercase}
+
+/* Login */
+.phone.dark .login{background:transparent}
+.login-top h2{font-weight:300;text-transform:uppercase;letter-spacing:.01em}
+.phone.dark .who button{background:rgba(255,255,255,.05);border:1px solid var(--line);box-shadow:none}
+.phone.dark .who button.on{border-color:transparent;box-shadow:var(--glow)}
+.phone.dark .pin input{background:rgba(0,0,0,.18);color:#fff}
+.pin button{background:rgba(255,122,92,.18);color:#fff;font-family:var(--f-mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;font-size:1rem;border-radius:51px;box-shadow:0 4px 10px rgba(0,0,0,.2),var(--glow)}
+.pin button:hover{background:rgba(255,122,92,.32)}
+
+/* Cabecera de la app: cristal */
+.phone.dark .app-hdr{background:rgba(0,0,0,.18);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);border-radius:0 0 28px 28px}
+.app-hdr small{font-family:var(--f-mono);font-weight:300;letter-spacing:.05em;text-transform:uppercase;font-size:.7rem;color:var(--coral);opacity:1}
+.app-hdr h2{font-weight:300;text-transform:uppercase;letter-spacing:.01em}
+.phone.dark .icon-btn{background:rgba(0,0,0,.12);box-shadow:inset 0 0 0 1px var(--line)}
+.me-btn{background:rgba(255,122,92,.2);color:#fff;box-shadow:var(--glow)}
+
+/* Estado de hoy: cristal con brillo interior según el semáforo */
+.phone.dark .hero-card{background:rgba(255,255,255,.05);box-shadow:inset 0 0 18px 4px rgba(143,179,154,.75),0 20px 40px -24px rgba(0,0,0,.7)}
+.phone.dark .hero-card::after{background:radial-gradient(rgba(143,179,154,.35),transparent 70%)}
+.phone.dark .hero-card.warn{background:rgba(242,179,61,.07);box-shadow:inset 0 0 18px 4px rgba(242,179,61,.8),0 20px 40px -24px rgba(0,0,0,.7)}
+.phone.dark .hero-card.bad{background:rgba(229,72,77,.12);box-shadow:inset 0 0 20px 6px var(--rojo),0 20px 40px -24px rgba(0,0,0,.7)}
+.hc-txt .state{font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.phone.dark .who-ring{background:conic-gradient(var(--salvia) calc(var(--p)*1%),rgba(255,255,255,.12) 0)}
+.phone.dark .who-ring span{background:var(--sea-2)}
+
+.phone.dark .incoming{background:rgba(255,255,255,.05);box-shadow:var(--glow);color:#fff}
+.phone.dark .quick-act>*{background:rgba(255,255,255,.05)}
+.phone.dark .quick-act span{background:rgba(255,122,92,.12);box-shadow:inset 0 0 10px 1px rgba(255,122,92,.4)}
+.phone.dark .feed .ic{background:rgba(255,255,255,.07)}
+.phone.dark .priv{background:rgba(255,255,255,.03)}
+
+.phone.dark .week-hero{background:rgba(255,255,255,.05);border:1px solid var(--line);color:#fff}
+.week-hero h3{font-weight:300;text-transform:uppercase}
+.phone.dark .wh-kpis div{background:rgba(0,0,0,.18)}
+.big-btn{background:rgba(255,122,92,.18);color:#fff;border-radius:51px;font-family:var(--f-mono);font-weight:400;text-transform:uppercase;letter-spacing:.05em;font-size:.9rem;box-shadow:0 4px 10px rgba(0,0,0,.2),var(--glow)}
+
+/* Hablar */
+.phone.dark .chat{background:rgba(0,0,0,.15)}
+.phone.dark .bubble.her{background:rgba(255,255,255,.08)}
+.phone.dark .chips button{background:rgba(0,0,0,.12);box-shadow:inset 0 0 8px 1px rgba(255,122,92,.55);border-color:transparent;color:#fff}
+.phone.dark .composer input{background:rgba(0,0,0,.18)}
+.phone.dark .composer button,.phone.dark .add-topic button,.phone.dark .add-row button{background:rgba(255,122,92,.2);color:#fff;box-shadow:var(--glow)}
+.phone.dark .topics li,.phone.dark .calls li{background:rgba(255,255,255,.06)}
+.phone.dark .topics button,.phone.dark .agenda button,.phone.dark .rems button{background:rgba(255,255,255,.1);color:#fff}
+.phone.dark .add-topic input,.phone.dark .add-row input,.phone.dark .add-row select{background:rgba(0,0,0,.18);color:#fff;color-scheme:dark}
+
+/* Alertas y cuidados */
+.phone.dark .alerts li{background:rgba(255,255,255,.05);box-shadow:none}
+.phone.dark .steps span{background:rgba(255,255,255,.06)}
+.phone.dark .alerts .act{background:rgba(255,122,92,.18);color:#fff;border-radius:51px;box-shadow:var(--glow)}
+.phone.dark .agenda li,.phone.dark .rems li,.phone.dark .bdays li,.phone.dark .fams li{background:rgba(255,255,255,.05)}
+.phone.dark .agenda .d{background:rgba(0,0,0,.2)}
+.phone.dark .sw{background:rgba(255,255,255,.15)}
+.phone.dark .sw.on{background:var(--salvia)}
+.phone.dark .plan-card{background:rgba(255,255,255,.05);color:#fff;box-shadow:var(--glow)}
+.plan-card b{font-weight:400;text-transform:uppercase}
+.danger{border-radius:51px;font-family:var(--f-mono);font-weight:400;text-transform:uppercase;letter-spacing:.05em;font-size:.85rem}
+
+/* Barra de pestañas: la misma barra de cristal que la cabecera de la web */
+.tabbar{background:rgba(0,0,0,.28);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:48px;box-shadow:0 20px 40px -16px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.06)}
+.tabbar button{color:rgba(255,255,255,.6);font-family:var(--f-mono);font-weight:300;font-size:.56rem;letter-spacing:.03em;text-transform:uppercase}
+.tabbar button.on{color:#fff}
+.tab-ind{border-radius:40px;background:rgba(255,122,92,.22);box-shadow:var(--glow)}
+
+/* Pantallas superpuestas */
+.callscreen{background:linear-gradient(180deg,var(--sea-1),var(--sea-4))}
+.callscreen h3,.live-in h3{font-weight:300;text-transform:uppercase}
+.phone.dark .toast{background:#12305a;color:#fff;box-shadow:0 20px 40px -14px rgba(0,0,0,.7),inset 0 0 0 1px var(--line)}
+
+@media (max-width:900px){
+  .fam-hdr{display:none}
+  .desk{padding:0}
+  .phone{box-shadow:none}
+}
+@media print{.sx-hdr,.sx-rulers,.seas-fx,.curtain{display:none!important}}
+@media print{body.sx{background:#fff!important;color:#13213f}}
+@media (min-width:901px){.desk{padding:92px 8vw 30px;align-items:start}.phone{position:sticky;top:92px}.phone{height:min(780px,calc(100svh - 120px))}}

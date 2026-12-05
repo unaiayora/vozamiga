@@ -90,7 +90,7 @@
       const [top, bot] = skyAt(p);
       const night = smooth(clamp((p - .6) / .25)), dusk = clamp(1 - Math.abs(p - .6) / .12);
       // Cámara: se acerca poco a poco a la ventana de Carmen
-      const z = 1 + smooth(clamp((p - .12) / .8)) * .7;
+      const z = 1 + smooth(clamp((p - .12) / .8)) * .7 + smooth(clamp((p - .7) / .3)) * 1.3; // al final, se «entra» por su ventana
       const fx = HOME.x * W + HOME.w * W / 2, fy = H * .84 - HOME.h * U * .66;
       c.setTransform(1, 0, 0, 1, 0, 0);
       const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, rgb(top)); g.addColorStop(.72, rgb(bot)); g.addColorStop(1, rgb(bot));
@@ -138,8 +138,10 @@
       for (let k = 0; k < 14; k++) { const lx = (k / 13) * W, ly = base + H * .035; c.fillStyle = `rgba(255,210,150,${.15 + night * .7})`; c.beginPath(); c.arc(lx, ly, 2.2 * d, 0, 6.29); c.fill(); const lg = c.createRadialGradient(lx, ly, 0, lx, ly, 40 * d); lg.addColorStop(0, `rgba(255,190,130,${night * .25})`); lg.addColorStop(1, 'rgba(255,190,130,0)'); c.fillStyle = lg; c.fillRect(lx - 40 * d, ly - 40 * d, 80 * d, 80 * d); }
       // Al final, la escena se funde con el azul profundo (como la inmersión de Seas)
       c.setTransform(1, 0, 0, 1, 0, 0);
-      const out = smooth(clamp((p - .86) / .14));
-      if (out > 0) { c.fillStyle = `rgba(11,42,69,${out})`; c.fillRect(0, 0, W, H); }
+      // De abajo arriba, para que el texto de la siguiente sección suba ya sobre azul
+      const out = smooth(clamp((p - .74) / .1));
+      const fb = smooth(clamp((p - .72) / .16)), ft = smooth(clamp((p - .8) / .19));
+      if (fb > 0) { const fg = c.createLinearGradient(0, 0, 0, H); fg.addColorStop(0, `rgba(11,42,69,${ft})`); fg.addColorStop(.55, `rgba(11,42,69,${Math.max(ft, fb * .85)})`); fg.addColorStop(1, `rgba(11,42,69,${fb})`); c.fillStyle = fg; c.fillRect(0, 0, W, H); }
       // Capas HTML
       if (gate) { const go = clamp(1 - p / .07); gate.style.opacity = go; gate.style.visibility = go < .01 ? 'hidden' : 'visible'; gate.style.transform = `scale(${1 + (1 - go) * .25})`; }
       if (title) { title.style.opacity = clamp((p - .03) / .06) * (1 - out); title.style.transform = `translate3d(0,${(1 - clamp((p - .03) / .1)) * 40 + out * -60}px,0)`; }

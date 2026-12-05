@@ -1,0 +1,80 @@
+/* VozAmiga · Capa «Seas» común para las apps (Carmen y Familia)
+   Mismo lenguaje visual que la web pública: azul profundo, títulos finos en mayúsculas,
+   píldoras con brillo interior coral, barra de cristal centrada y cortinilla entre páginas. */
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+:root{
+  --f-title:'Clash Display','Fredoka',sans-serif;
+  --f-text:'DM Sans','Nunito Sans',sans-serif;
+  --f-mono:'JetBrains Mono',monospace;
+  --sea-1:#0b2a45; --sea-2:#0a1d3a; --sea-3:#08122f; --sea-4:#060a22;
+  --glow:inset 0 0 15px 4px var(--coral);
+  --sx-line:rgba(255,255,255,.14);
+  --sx-glass:rgba(255,255,255,.055);
+  --ease-s:cubic-bezier(.65,0,.35,1);
+}
+html:has(body.sx){background:none}
+body.sx{height:auto;min-height:100svh}
+body.sx{font-family:var(--f-text);color:#fff;
+  background:linear-gradient(180deg,var(--sea-1) 0%,var(--sea-2) 35%,var(--sea-3) 70%,var(--sea-4) 100%) fixed}
+body.sx ::selection{background:var(--coral);color:#fff}
+.sx .c{color:var(--coral)}
+
+/* Partículas */
+.seas-fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* Píldora con brillo interior coral (igual que la web) */
+.sx-pill{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;padding:9px 12px 9px 14px;border:0;border-radius:51px;
+  font-family:var(--f-mono);font-weight:300;font-size:13px;letter-spacing:.05em;text-transform:uppercase;line-height:1.5;color:#fff;text-decoration:none;cursor:pointer;
+  background:rgba(0,0,0,.1);box-shadow:0 4px 10px rgba(0,0,0,.15),var(--glow);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:box-shadow .45s var(--ease),background .45s var(--ease),transform .45s var(--ease)}
+.sx-pill:hover{background:rgba(255,122,92,.28);box-shadow:0 6px 18px rgba(0,0,0,.25),inset 0 0 22px 8px var(--coral)}
+.sx-pill svg{flex:none;width:17px;height:17px;transition:transform .45s var(--ease)}
+.sx-pill:hover svg.i-arr{transform:rotate(-45deg)}
+.sx-pill.back svg{transform:rotate(180deg)}
+.sx-pill.back:hover svg{transform:rotate(180deg) translateX(3px)}
+.sx-eyebrow{font-family:var(--f-mono);font-weight:300;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--coral)}
+.sx-eyebrow::before{content:'[ '}.sx-eyebrow::after{content:' ]'}
+
+/* Barra de cristal centrada (como la cabecera de la web) */
+.sx-hdr{position:fixed;top:clamp(12px,2vw,22px);left:0;right:0;z-index:60;display:flex;justify-content:center;pointer-events:none}
+.sx-bar{pointer-events:auto;width:min(620px,calc(100vw - 24px));display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;
+  border-radius:48px;background:rgba(0,0,0,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px -14px rgba(0,0,0,.5)}
+.sx-logo{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-family:var(--f-title);font-weight:400;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase}
+.sx-logo svg{width:30px;height:30px}
+.sx-logo b{font-weight:400;color:var(--coral)}
+.sx-r{display:flex;align-items:center;gap:8px}
+
+/* Reglas laterales con la hora del día (como la web) */
+.sx-rulers{position:fixed;inset:0;z-index:1;pointer-events:none}
+.sx-ruler{position:absolute;top:18vh;bottom:18vh;width:46px;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--f-mono);font-weight:300;font-size:10px;letter-spacing:.05em;color:rgba(255,255,255,.35)}
+.sx-ruler.l{left:clamp(10px,1.6vw,24px)}
+.sx-ruler.r{right:clamp(10px,1.6vw,24px);align-items:flex-end;text-align:right}
+.sx-ruler span{display:flex;align-items:center;gap:6px}
+.sx-ruler.l span::before,.sx-ruler.r span::after{content:'';width:9px;height:1px;background:currentColor}
+.sx-ruler span.now{color:var(--coral)}
+.sx-ruler span.now::before,.sx-ruler span.now::after{width:16px;background:var(--coral)}
+@media (max-width:1000px){.sx-rulers{display:none}}
+
+/* Cortinilla entre páginas (idéntica a la de la web) */
+.curtain{position:fixed;inset:0;z-index:300;pointer-events:none;background:var(--sea-3);transform:translateY(100%);display:grid;place-items:center}
+.curtain .c-in{display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;transition:opacity .3s;color:#fff;font-family:var(--f-mono);font-weight:300;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.curtain svg{width:64px;height:64px}
+.curtain.enter{transition:transform .7s cubic-bezier(.76,0,.24,1);transform:translateY(0);pointer-events:all}
+.curtain.enter .c-in,.curtain.cover .c-in{opacity:1;transition-delay:.3s}
+.curtain.cover{transform:translateY(0);transition:none}
+.curtain.leave{transition:transform .9s cubic-bezier(.76,0,.24,1) .15s;transform:translateY(-100%)}
+
+/* Entrada suave del contenido tras la cortinilla */
+.sx-in{animation:sxIn 1.1s var(--ease) both}
+.sx-in.d1{animation-delay:.12s}.sx-in.d2{animation-delay:.24s}.sx-in.d3{animation-delay:.36s}.sx-in.d4{animation-delay:.48s}
+@keyframes sxIn{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+@media (max-width:640px){
+  .sx-bar{padding:6px}
+  .sx-pill{font-size:12px;padding:8px 10px 8px 12px}
+  .sx-pill .lbl-l{display:none}
+  .sx-logo{font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){.sx-in{animation:none}.curtain{display:none}}

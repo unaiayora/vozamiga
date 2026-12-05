@@ -427,8 +427,10 @@
     if (sessionStorage.getItem('va.curtain') && !reduced) {
       sessionStorage.removeItem('va.curtain');
       c.classList.add('cover');
-      requestAnimationFrame(() => requestAnimationFrame(() => { c.classList.remove('cover'); c.classList.add('leave'); }));
-      setTimeout(() => c.classList.remove('leave'), 1100);
+      let done = false;
+      const go = () => { if (done) return; done = true; c.classList.remove('cover'); c.classList.add('leave'); setTimeout(() => c.classList.remove('leave'), 1100); };
+      requestAnimationFrame(() => requestAnimationFrame(go));
+      setTimeout(go, 120); // por si la pestaña no pinta fotogramas todavía
     }
     document.addEventListener('click', e => {
       const a = e.target.closest('a');

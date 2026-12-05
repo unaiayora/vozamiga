@@ -5,40 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VozAmiga · Carmen</title>
 <meta name="description" content="Demostración de VozAmiga para la persona mayor: compañía por voz, sin pantallas.">
-<meta name="theme-color" content="#fbf3e6">
+<meta name="theme-color" content="#0b2a45">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="carmen.css">
+<link rel="stylesheet" href="../shared/seas-app.css">
+<link rel="stylesheet" href="carmen-seas.css">
 </head>
-<body>
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-
-  <header class="top">
-    <a href="../../index.html" class="brand" aria-label="Volver a la web de VozAmiga">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5C13 5 5 12.4 5 21.6c0 5.3 2.7 10 6.9 13L10 43l9.2-5.2c1.5.3 3.1.5 4.8.5 11 0 19-7.4 19-16.7S35 5 24 5z" fill="#ff7a5c"/><g stroke="#13213f" stroke-width="2.6" stroke-linecap="round"><path d="M16 18.5v6"/><path d="M21 14.5v14"/><path d="M26 17v9"/><path d="M31 15.5v12"/></g></svg>
-      VozAmiga
-    </a>
-    <div class="top-mid">
-      <div class="clock" id="clock">--:--</div>
-      <div class="wx" id="wx" hidden></div>
-    </div>
-    <div class="top-r">
-      <button class="msg-badge" id="msgBadge" hidden aria-label="Mensajes nuevos">✉️ <b id="msgCount">1</b></button>
-      <button class="demo-btn" id="demoBtn" aria-expanded="false" aria-controls="demo">Demo</button>
+<body class="sx">
+  
+  <header class="top sx-hdr">
+    <div class="sx-bar">
+      <a href="../../index.html" class="sx-pill back" aria-label="Volver a la web de VozAmiga"><svg class="i-arr" viewBox="0 0 17 17" aria-hidden="true"><circle cx="8.5" cy="8.5" r="8" fill="none" stroke="currentColor"/><path fill="none" stroke="currentColor" d="M5 8.5h6.4M8.6 5.7l2.8 2.8-2.8 2.8"/></svg><span class="lbl-l">Web</span></a>
+      <span class="sx-logo brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5C13 5 5 12.4 5 21.6c0 5.3 2.7 10 6.9 13L10 43l9.2-5.2c1.5.3 3.1.5 4.8.5 11 0 19-7.4 19-16.7S35 5 24 5z" fill="#ff7a5c"/><g stroke="#13213f" stroke-width="2.6" stroke-linecap="round"><path d="M16 18.5v6"/><path d="M21 14.5v14"/><path d="M26 17v9"/><path d="M31 15.5v12"/></g></svg><span><b>Voz</b>Amiga</span></span>
+      <div class="top-r sx-r">
+        <button class="msg-badge" id="msgBadge" hidden aria-label="Mensajes nuevos">✉️ <b id="msgCount">1</b></button>
+        <button class="sx-pill demo-btn" id="demoBtn" aria-expanded="false" aria-controls="demo">Demo</button>
+      </div>
     </div>
   </header>
 
   <main class="stage">
-    <p class="date" id="date"></p>
-    <h1 class="greet" id="greet">Buenos días, Carmen</h1>
+    <div class="readout sx-in"><span class="clock" id="clock">--:--</span><i></i><span class="date" id="date"></span><span class="wx" id="wx" hidden></span><i class="geo"></i><span class="geo">Zaragoza · 41.65° N</span></div>
+    <h1 class="greet sx-in d1" id="greet" data-c1>Buenos días, Carmen</h1>
 
-    <div class="orb-wrap">
+    <div class="orb-wrap sx-in d2">
       <canvas class="viz" id="viz" aria-hidden="true"></canvas>
       <button class="orb" id="orb" aria-label="Pulse para hablar con VozAmiga">
         <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
         <span class="core"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M12 20v8"/><path d="M19 14v20"/><path d="M26 18v12"/><path d="M33 12v24"/><path d="M40 20v8"/></g></svg></span>
       </button>
     </div>
-    <p class="hint" id="hint">Toque el círculo y hable</p>
+    <p class="hint sx-in d3" id="hint">Toque el círculo y hable</p>
     <button class="hf" id="hf" aria-pressed="false"><span class="sw"><i></i></span> Conversación continua</button>
 
     <section class="subs" aria-live="polite">
@@ -48,7 +45,7 @@
 
     <section class="card-zone" id="card" aria-live="polite"></section>
 
-    <div class="quick" id="quick" aria-label="Frases rápidas">
+    <div class="quick sx-in d4" id="quick" aria-label="Frases rápidas">
       <button data-say="Buenos días">👋 Buenos días</button>
       <button data-say="¿Me he tomado la pastilla?">💊 La pastilla</button>
       <button data-say="¿Qué tiempo hace hoy?">⛅ El tiempo</button>
@@ -151,5 +148,6 @@
   <script src="content.js"></script>
   <script src="voz.js"></script>
   <script src="carmen.js"></script>
+  <script src="../shared/seas-app.js"></script>
 </body>
 </html>

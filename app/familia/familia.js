@@ -12,7 +12,7 @@
 
   /* ---------- Modo oscuro ---------- */
   const phone = $('#phone');
-  if (localStorage.getItem('va.fam.dark') === '1') phone.classList.add('dark');
+  if (localStorage.getItem('va.fam.dark') !== '0') phone.classList.add('dark'); // por defecto, el azul profundo de la web
   $('#themeBtn').addEventListener('click', () => { const d = phone.classList.toggle('dark'); localStorage.setItem('va.fam.dark', d ? '1' : '0'); $('#themeBtn').textContent = d ? '☀️' : '🌙'; renderCharts(); });
   $('#themeBtn').textContent = phone.classList.contains('dark') ? '☀️' : '🌙';
 
