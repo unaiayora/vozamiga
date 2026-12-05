@@ -13,6 +13,7 @@
 <meta name="theme-color" content="#0b1530">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/web.css">
+<link rel="stylesheet" href="assets/css/pro.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"VozAmiga","slogan":"Siempre al otro lado","description":"Compañía diaria por voz con IA para personas mayores que viven solas, con detección temprana y aviso a la familia.","areaServed":"ES","offers":[{"@type":"Offer","name":"Plan Básico","price":"9.99","priceCurrency":"EUR"},{"@type":"Offer","name":"Plan Familia","price":"19.99","priceCurrency":"EUR"}]}</script>
 </head>
 <body>
@@ -53,7 +54,7 @@
       <p class="sub" data-scramble>Que nunca se sienta sola · Sin pantallas</p>
       <div class="cta-row">
         <a href="contacto.html#prueba" class="pill solid lg">Prueba un mes gratis <span class="ico">+</span></a>
-        <a href="app/carmen/index.html" class="pill ghost lg">Escuchar a VozAmiga <span class="ico">↗</span></a>
+        <a href="#escuchar" class="pill ghost lg">Escuchar a VozAmiga <span class="ico">↓</span></a>
       </div>
     </div>
     <div class="dots" data-dots></div>
@@ -125,6 +126,40 @@
     </div>
   </section>
 
+  <!-- ============ 05 ESCÚCHELA: demo con la voz neuronal real ============ -->
+  <section class="s-listen" id="escuchar" data-listen>
+    <div class="wrap ls-grid">
+      <div class="ls-copy">
+        <span class="eyebrow">02 · Escúchela</span>
+        <h2 class="h-l" data-split>Así le habla<br>a su madre.</h2>
+        <p class="lead">Es la voz real de VozAmiga, la misma que oirá en casa. Elija un momento del día y escúchelo.</p>
+        <div class="ls-scenes" role="tablist" aria-label="Momentos del día">
+          <button type="button" role="tab" aria-selected="true" class="ls-scene on" data-scene="manana"><span class="t">08:00</span><b>Buenos días</b><i>Charla con memoria</i><span class="go" aria-hidden="true">▶</span></button>
+          <button type="button" role="tab" aria-selected="false" class="ls-scene" data-scene="pastilla"><span class="t">10:00</span><b>La pastilla</b><i>Recordatorio confirmado</i><span class="go" aria-hidden="true">▶</span></button>
+          <button type="button" role="tab" aria-selected="false" class="ls-scene" data-scene="juego"><span class="t">17:30</span><b>Un juego</b><i>Estimulación cognitiva</i><span class="go" aria-hidden="true">▶</span></button>
+          <button type="button" role="tab" aria-selected="false" class="ls-scene" data-scene="noche"><span class="t">22:00</span><b>Buenas noches</b><i>Respiración guiada</i><span class="go" aria-hidden="true">▶</span></button>
+          <button type="button" role="tab" aria-selected="false" class="ls-scene sos" data-scene="ayuda"><span class="t">24 h</span><b>«¡Ayuda!»</b><i>Aviso inmediato</i><span class="go" aria-hidden="true">▶</span></button>
+        </div>
+      </div>
+      <div class="ls-stage" data-cursor="Escuchar">
+        <div class="ls-halo" aria-hidden="true"></div>
+        <div class="speaker" data-speaker aria-hidden="true">
+          <div class="sp-top"><div class="sp-ring"></div></div>
+          <div class="sp-body"><span class="sp-logo">VozAmiga</span></div>
+          <div class="sp-shadow"></div>
+        </div>
+        <div class="ls-chat" data-chat aria-live="polite"></div>
+        <div class="ls-bar">
+          <button type="button" class="ls-play" data-play aria-label="Escuchar la conversación"><span class="ic" data-play-ic>▶</span></button>
+          <div class="ls-meta"><b data-scene-name>08:00 · Buenos días</b><span class="ls-prog"><i data-prog></i></span></div>
+          <span class="mono ls-eng">Voz neuronal real</span>
+        </div>
+        <div class="ls-notif" data-notif role="status"><div class="n-app"><i></i>VozAmiga Familia · ahora</div><b data-notif-t></b><span data-notif-s></span></div>
+      </div>
+    </div>
+    <div class="wrap"><p class="src">Las frases de Carmen son de ejemplo. La voz de VozAmiga es la voz neuronal que usa el servicio.</p></div>
+  </section>
+
   <!-- ============ 05 CÓMO FUNCIONA (esfera de voz) ============ -->
   <section class="orb-sec" id="como">
     <div class="wrap">
@@ -150,6 +185,65 @@
     </div>
   </section>
 
+  <!-- ============ 06 LA APP DE LA FAMILIA (escaparate con móvil) ============ -->
+  <section class="s-app" data-app>
+    <div class="wrap app-grid">
+      <div class="app-copy">
+        <span class="eyebrow">04 · La app de la familia</span>
+        <h2 class="h-l" data-split>Tranquilidad,<br>en tu bolsillo.</h2>
+        <div class="app-steps">
+          <button type="button" class="app-step on" data-app-step="0"><span class="n">01</span><span><b>Cómo está hoy</b><span>Ánimo, minutos de charla, medicación y juegos de un vistazo. Sin leer ni escuchar nada de lo que dice.</span></span></button>
+          <button type="button" class="app-step" data-app-step="1"><span class="n">02</span><span><b>El resumen de cada lunes</b><span>La tendencia de la semana frente a la anterior, para ver a tiempo si algo cambia.</span></span></button>
+          <button type="button" class="app-step" data-app-step="2"><span class="n">03</span><span><b>Alertas que se atienden</b><span>Si pide ayuda, te avisamos al instante y nuestro equipo de bienestar la llama en menos de 15 minutos.</span></span></button>
+        </div>
+        <a class="pill dark lg" href="app/familia/index.html">Probar la app de la familia <span class="ico">↗</span></a>
+      </div>
+      <div class="app-visual">
+        <div class="phone" data-phone>
+          <div class="ph-island"></div>
+          <div class="ph-screen">
+            <div class="ph-status"><span>9:41</span><span class="ph-sig"><i></i><i></i><i></i><i></i></span></div>
+            <div class="scr on" data-scr="0">
+              <p class="ph-hi">Hola, Laura</p>
+              <div class="ph-card ok">
+                <div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="g-bg"/><circle cx="60" cy="60" r="50" class="g-fg" pathLength="100"/></svg><div><b>4,2</b><small>de 5</small></div></div>
+                <div><span class="ph-k">Hoy</span><h4>Tu madre está bien</h4><p>Ha charlado 22 minutos</p></div>
+              </div>
+              <ul class="ph-list">
+                <li><span class="d ok"></span>Medicación<b>2 de 2</b></li>
+                <li><span class="d ok"></span>Juego de memoria<b>3/3</b></li>
+                <li><span class="d"></span>Última charla<b>hace 14 min</b></li>
+              </ul>
+              <div class="ph-priv">Ves cómo está, nunca lo que dice</div>
+            </div>
+            <div class="scr" data-scr="1">
+              <p class="ph-hi">Resumen semanal</p>
+              <div class="ph-card"><span class="ph-k">Ánimo medio</span><h4>4,1 <em>+0,3</em></h4>
+                <div class="bars">
+                  <span style="--h:62%"><i>L</i></span><span style="--h:70%"><i>M</i></span><span style="--h:58%"><i>X</i></span><span style="--h:76%"><i>J</i></span><span style="--h:82%"><i>V</i></span><span style="--h:88%"><i>S</i></span><span style="--h:84%"><i>D</i></span>
+                </div>
+              </div>
+              <div class="ph-grid"><div><b>2 h 35 min</b><span>de charla</span></div><div><b>96 %</b><span>medicación</span></div><div><b>6</b><span>juegos</span></div><div><b>0</b><span>alertas</span></div></div>
+            </div>
+            <div class="scr" data-scr="2">
+              <p class="ph-hi">Alertas</p>
+              <div class="ph-card alert"><span class="ph-k">Urgente · 19:42</span><h4>Ha pedido ayuda por voz</h4><p>Equipo de bienestar avisado</p></div>
+              <ol class="ph-tl">
+                <li class="done"><b>19:42</b>Aviso detectado</li>
+                <li class="done"><b>19:44</b>Revisado por el equipo</li>
+                <li class="now"><b>19:49</b>Llamada a Carmen</li>
+              </ol>
+              <div class="ph-btn">Llamar a mamá</div>
+            </div>
+          </div>
+        </div>
+        <div class="chip-f f1" aria-hidden="true"><i class="ok"></i>Medicación 10:00 · tomada</div>
+        <div class="chip-f f2" aria-hidden="true"><i></i>Ánimo +12 % esta semana</div>
+        <div class="chip-f f3" aria-hidden="true"><i class="lock"></i>Solo indicadores</div>
+      </div>
+    </div>
+  </section>
+
   <div class="ticker" data-ticker><div class="tk"><span>Charla con memoria</span><span>Recordatorios</span><span>Juegos</span><span>Detección temprana</span><span>¡Ayuda!</span><span>Resumen semanal</span></div></div>
   <div class="ticker outline" data-ticker data-dir="-1"><div class="tk"><span>Siempre al otro lado</span><span>Sin pantallas</span><span>Privacidad total</span><span>Primer mes gratis</span></div></div>
 
@@ -157,7 +251,7 @@
   <section class="s-reach">
     <div class="wrap grid">
       <div>
-        <span class="eyebrow">04 · Dónde estamos</span>
+        <span class="eyebrow">05 · Dónde estamos</span>
         <h2 style="margin-top:20px" data-split>Cerca de<br>cada casa,<br><span style="color:var(--coral)">en toda España</span></h2>
         <p class="lead" style="margin-top:24px">Nacimos en Zaragoza. Empezamos con pilotos en Aragón y crecemos de la mano de familias y ayuntamientos.</p>
         <div class="reach-stats">
@@ -178,7 +272,7 @@
   <section class="s-safety">
     <div class="bgimg"><img src="https://images.unsplash.com/photo-1454875392665-2ac2c85e8d3e?auto=format&fit=crop&w=2200&q=75" alt="" data-parallax loading="lazy"></div>
     <div class="wrap">
-      <span class="eyebrow">05 · Privacidad y seguridad</span>
+      <span class="eyebrow">06 · Privacidad y seguridad</span>
       <h2 style="margin-top:20px" data-split>Decisiones<br>que protegen</h2>
       <div class="row">
         <p class="lead" style="color:var(--crema)">La familia sabe cómo está. <em style="color:var(--coral);font-style:normal">Nunca lo que dice.</em> Solo se guardan indicadores; las conversaciones están cifradas y nadie las lee: ni la familia ni nuestro equipo.</p>
@@ -195,7 +289,7 @@
   <!-- ============ 08 PLANES ============ -->
   <section class="plans-sec">
     <div class="wrap" style="text-align:center">
-      <span class="eyebrow">06 · Planes</span>
+      <span class="eyebrow">07 · Planes</span>
       <h2 class="h-l" style="margin-top:16px;color:var(--noche)" data-split>Menos que<br>un café al día.</h2>
       <div class="plans" style="text-align:left" data-stagger>
         <div class="plan"><h3>Básico</h3><div class="price">9,99 €<small>/mes</small></div><ul><li>Compañía diaria por voz</li><li>Recordatorios de medicación y citas</li><li>Juegos de memoria</li></ul><a class="pill dark" href="contacto.html#prueba">Empezar <span class="ico">+</span></a></div>
@@ -208,7 +302,7 @@
 
   <!-- ============ 09 TESTIMONIOS ============ -->
   <section class="testi">
-    <div class="wrap"><span class="eyebrow">07 · Quienes ya lo usan</span><h2 class="h-l" style="margin-top:16px" data-split>Voces de<br>los pilotos.</h2></div>
+    <div class="wrap"><span class="eyebrow">08 · Quienes ya lo usan</span><h2 class="h-l" style="margin-top:16px" data-split>Voces de<br>los pilotos.</h2></div>
     <div class="testi-track" id="testi"></div>
     <div class="wrap"><p class="disclaimer">Testimonios ilustrativos creados para el proyecto académico. No corresponden a personas reales.</p></div>
   </section>
@@ -216,7 +310,7 @@
   <!-- ============ 10 FAQ ============ -->
   <section class="faq">
     <div class="wrap faq-grid">
-      <div><span class="eyebrow">08 · Preguntas</span><h2 class="h-l" style="margin-top:16px" data-split>Lo que nos<br>preguntan<br>los hijos.</h2></div>
+      <div><span class="eyebrow">09 · Preguntas</span><h2 class="h-l" style="margin-top:16px" data-split>Lo que nos<br>preguntan<br>los hijos.</h2></div>
       <div>
         <details open><summary>¿Mi madre tiene que aprender a usar algo?</summary><p>No. VozAmiga funciona solo por voz. En menos de 48 horas un técnico instala el altavoz en casa, se lo presenta y hace con ella la primera conversación.</p></details>
         <details><summary>¿Podré leer o escuchar lo que habla?</summary><p>Nunca. Las conversaciones están cifradas y nadie las lee. Tú recibes indicadores: ánimo, minutos de charla, medicación y alertas.</p></details>
@@ -250,5 +344,6 @@
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="assets/js/home.js" defer></script>
 <script src="assets/js/web.js" defer></script>
+<script src="assets/js/pro.js" defer></script>
 </body>
 </html>
