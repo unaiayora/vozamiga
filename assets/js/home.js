@@ -96,6 +96,7 @@
   /* ---------- 3 · Hero: diapositivas, reloj y onda ---------- */
   function hero() {
     const imgs = $$('[data-slides] img'), dots = $('[data-dots]'), cap = $('[data-slide-cap]');
+    if (!imgs.length || !dots) return;
     let i = 0, timer;
     imgs.forEach((im, k) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Imagen ' + (k + 1)); b.addEventListener('click', () => { go(k); auto(); }); dots.append(b); });
     const go = k => {
@@ -272,24 +273,6 @@
     if (orbMini && window.VoiceOrb) { const o = new window.VoiceOrb(orbMini, { n: 700 }); o.mode = 1; }
     services();
     if (window.gsap && window.ScrollTrigger && !reduced) {
-      const ready = window.__preloader || Promise.resolve();
-      gsap.set('.s-hero h1 .ln > span', { yPercent: 115 });
-      gsap.set(['.s-hero .kicker', '.s-hero .cta-row', '.s-hero .corner', '.s-hero .dots', '.s-hero .slide-cap', '.sound-btn'], { opacity: 0 });
-      ready.then(() => {
-        const tl = gsap.timeline({ delay: .35 });
-        tl.from('.s-hero .slides', { scale: 1.25, duration: 2.4, ease: 'expo.out' }, 0)
-          .to('.s-hero h1 .ln > span', { yPercent: 0, duration: 1.4, ease: 'expo.out', stagger: .12 }, .1)
-          .to('.s-hero .kicker', { opacity: 1, duration: .8 }, .2)
-          .to('.s-hero .cta-row', { opacity: 1, duration: .8 }, .9)
-          .to(['.s-hero .corner', '.s-hero .dots', '.s-hero .slide-cap', '.sound-btn'], { opacity: 1, duration: .8, stagger: .08 }, 1.1);
-      });
-      // Al bajar, el hero se aleja y oscurece
-      gsap.to('.s-hero .center', { yPercent: -30, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.s-hero', start: 'top top', end: 'bottom top', scrub: true } });
-      gsap.to('.s-hero .slides', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.s-hero', start: 'top top', end: 'bottom top', scrub: true } });
-      // Valores: filas que entran
-      gsap.from('.v-row', { opacity: 0, y: 60, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.v-list', start: 'top 85%' } });
-      // Contacto: título gigante sube
-      gsap.from('.s-safety .bgimg', { scale: 1.2, ease: 'none', scrollTrigger: { trigger: '.s-safety', start: 'top bottom', end: 'bottom top', scrub: true } });
       ScrollTrigger.sort(); ScrollTrigger.refresh();
     }
   });

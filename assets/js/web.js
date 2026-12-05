@@ -22,83 +22,124 @@
   ];
   const here = (location.pathname.split('/').pop() || 'index.html');
 
-  /* ---------- Cabecera + menú + pie ---------- */
+  /* ---------- Cabecera + menú + pie (formato Seas: barra de cristal, menú en tarjeta) ---------- */
+  const ICO = {
+    menu: '<svg class="i-menu" width="19" height="19" viewBox="0 0 19 19" aria-hidden="true"><path fill="currentColor" d="M19 16H0v-1h19zM19 10H0V9h19zM19 4H0V3h19z"/></svg>',
+    close: '<svg class="i-close" width="14" height="14" viewBox="0 0 14.14 14.14" aria-hidden="true"><path fill="currentColor" d="M14.14.71 7.78 7.07l6.36 6.36-.71.71-6.36-6.36-6.36 6.36-.71-.71 6.36-6.36L0 .71.71 0l6.36 6.36L13.43 0z"/></svg>',
+    arrow: '<svg class="i-arr" width="17" height="17" viewBox="0 0 17 17" aria-hidden="true"><circle cx="8.5" cy="8.5" r="8" fill="none" stroke="currentColor"/><path fill="none" stroke="currentColor" d="M5 8.5h6.4M8.6 5.7l2.8 2.8-2.8 2.8"/></svg>',
+    mail: '<svg class="i-mail" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4.5" width="16" height="11" rx="1.5" fill="none" stroke="currentColor"/><path d="m2.5 5.5 7.5 6 7.5-6" fill="none" stroke="currentColor"/></svg>'
+  };
+  window.VA_ICO = ICO;
+  const SUB = {
+    1: [['como-funciona.html', 'Los cuatro pasos'], ['como-funciona.html#tecnologia', 'Tecnología'], ['como-funciona.html#proceso', 'Proceso del servicio'], ['index.html#escuchar', 'Escuchar la voz']],
+    6: [['app/carmen/index.html', 'Probar a Carmen'], ['app/familia/index.html', 'Acceso familias'], ['app/direccion/index.html', 'Área equipo (CMI)']]
+  };
+  const MENU = PAGES.map((p, i) => ({ href: p[0], label: p[1], img: p[2], cap: p[3], sub: SUB[i] }));
+  MENU.push({ href: 'app/familia/index.html', label: 'Aplicaciones', img: '1595986630530-969786b19b4d', cap: 'Carmen, la familia y el equipo: tres apps separadas.', sub: SUB[6] });
+
   function chrome() {
     const hdr = document.createElement('header');
     hdr.className = 'hdr';
     hdr.innerHTML = `
-      <div class="left">
-        <button class="pill menu-btn" aria-expanded="false" aria-controls="menu"><span class="bars"><i></i><i></i></span><span class="txt">Menú</span></button>
-      </div>
-      <a href="index.html" class="logo" aria-label="VozAmiga, inicio">${LOGO}<span>VozAmiga<small>Siempre al otro lado</small></span></a>
-      <div class="right">
-        <a class="family-link" href="app/familia/index.html">Acceso familias</a>
-        <a class="pill solid" href="contacto.html#prueba"><span class="txt">Prueba 1 mes gratis</span><span class="ico">+</span></a>
+      <div class="hdr-bar">
+        <button class="hb menu-btn" type="button" aria-expanded="false" aria-controls="menu">${ICO.menu}${ICO.close}<span class="txt">Menú</span><span class="sr">Abrir menú</span></button>
+        <a href="index.html" class="logo" aria-label="VozAmiga, inicio">${LOGO}<span>VozAmiga<small>Siempre al otro lado</small></span></a>
+        <a class="hb contact" href="contacto.html"><span class="txt">Contacto</span>${ICO.arrow}${ICO.mail}</a>
       </div>`;
     document.body.prepend(hdr);
 
     const menu = document.createElement('nav');
     menu.className = 'menu'; menu.id = 'menu'; menu.setAttribute('aria-label', 'Menú principal');
     menu.innerHTML = `
-      <div class="list">
-        ${PAGES.map((p, i) => `<a href="${p[0]}" data-i="${i}" class="${p[0] === here ? 'active' : ''}"><span>[0${i + 1}]</span>${p[1]}</a>`).join('')}
-        <div class="apps">
-          <a class="pill ghost" href="app/carmen/index.html">Probar a Carmen <span class="ico">↗</span></a>
-          <a class="pill ghost" href="app/familia/index.html">Acceso familias <span class="ico">↗</span></a>
+      <div class="m-card">
+        <div class="m-content">
+          <ol class="m-list">
+            ${MENU.map((m, i) => `<li data-i="${i}" class="${m.href === here ? 'active' : ''}"><span class="m-n">[0${i + 1}]</span>${m.sub
+              ? `<button type="button" class="m-a" data-sub="${i}" aria-expanded="false"><span>${m.label}</span><i class="m-plus" aria-hidden="true"></i></button>`
+              : `<a class="m-a" href="${m.href}"><span>${m.label}</span></a>`}</li>`).join('')}
+          </ol>
+          <div class="m-sub">${MENU.map((m, i) => m.sub ? `<ul data-sub-of="${i}">${m.sub.map(s => `<li><a href="${s[0]}">${s[1]}</a></li>`).join('')}</ul>` : '').join('')}</div>
+          <figure class="m-img">
+            ${MENU.map((m, i) => `<img src="${IMG(m.img, 1000)}" alt="" data-i="${i}" class="${i === 0 ? 'on' : ''}" loading="lazy">`).join('')}
+            <figcaption id="menuCap">${MENU[0].cap}</figcaption>
+          </figure>
         </div>
-      </div>
-      <div class="preview">
-        ${PAGES.map((p, i) => `<img src="${IMG(p[2], 1200)}" alt="" data-i="${i}" class="${i === 0 ? 'on' : ''}" loading="lazy">`).join('')}
-        <div class="cap"><div class="eyebrow">VozAmiga</div><p class="h-s" id="menuCap">${PAGES[0][3]}</p></div>
       </div>`;
     document.body.append(menu);
+
+    // Bloque «Hablemos» (Get in touch) antes del pie, salvo en contacto
+    if (here !== 'contacto.html' && !document.querySelector('.git')) {
+      const git = document.createElement('section');
+      git.className = 'git';
+      git.innerHTML = `<div class="git-card">
+          <h2>Hablemos</h2>
+          <p>Si tu madre, tu padre o tus vecinos pasan muchas horas solos, queremos ayudarte. Te explicamos cómo funciona VozAmiga y preparamos una demostración en casa, sin compromiso.</p>
+          <a class="pill" href="contacto.html#prueba">Contáctanos ${ICO.arrow}</a>
+        </div>`;
+      (document.querySelector('main') || document.body).append(git);
+    }
 
     const ftr = document.createElement('footer');
     ftr.className = 'ftr';
     ftr.innerHTML = `
-      <div class="wrap">
-        <div class="cols">
-          <div><div class="lbl">Dirección</div><p>Campus Río Ebro<br>50018 Zaragoza, España</p></div>
-          <div><div class="lbl">Contacto</div><a href="mailto:hola@vozamiga.es">hola@vozamiga.es</a><a href="tel:+34900000000">900 000 000 · gratuito</a><a href="contacto.html">Pedir una demo</a></div>
-          <div><div class="lbl">Servicio</div>${PAGES.slice(1).map(p => `<a href="${p[0]}">${p[1]}</a>`).join('')}</div>
-          <div class="app-access"><div class="lbl">Aplicaciones</div>
-            <a href="app/carmen/index.html">◉ Probar a Carmen (demo)</a>
-            <a href="app/familia/index.html">◉ Acceso familias</a>
-            <a href="app/direccion/index.html">◉ Área equipo</a></div>
-        </div>
-        <div class="mark">${LOGO}</div>
-        <div class="giant" aria-hidden="true">VozAmiga</div>
-        <div class="bottom"><span>© 2026 VozAmiga · Proyecto académico, Control de Gestión (Universidad de Zaragoza)</span>
-          <nav><a href="privacidad.html">Privacidad</a><a href="privacidad.html#cookies">Cookies</a><a href="privacidad.html#aviso">Aviso legal</a></nav></div>
+      <div class="f-top">
+        <div class="f-pair"><span class="f-lbl">Dirección:</span><p>Campus Río Ebro<br>50018 Zaragoza, España</p></div>
+        <div class="f-apps"><span class="f-lbl">Aplicaciones:</span>
+          <a href="app/carmen/index.html">Probar a Carmen</a><a href="app/familia/index.html">Acceso familias</a><a href="app/direccion/index.html">Área equipo</a></div>
+        <div class="f-pair r"><span class="f-lbl">Contacto:</span><p><a href="mailto:hola@vozamiga.es">hola@vozamiga.es</a><br><a href="tel:+34900000000">900 000 000</a></p></div>
+      </div>
+      <div class="f-giant" aria-hidden="true"><span class="c">Voz</span>Amiga</div>
+      <div class="f-bottom">
+        <span>© 2026 VozAmiga. Proyecto académico · Universidad de Zaragoza</span>
+        <a href="privacidad.html">Política de privacidad</a>
+        <a href="privacidad.html#cookies">Cookies</a>
+        <a href="privacidad.html#aviso">Aviso legal</a>
+        <span>Control de Gestión</span>
       </div>`;
     document.body.append(ftr);
 
-    // Menú
+    // Reglas laterales (en Seas marcan la profundidad; aquí, la hora del día de Carmen)
+    if (!document.querySelector('.rulers')) {
+      const ru = document.createElement('div');
+      ru.className = 'rulers'; ru.setAttribute('aria-hidden', 'true');
+      const col = () => { let s = ''; for (let k = 0; k < 96; k++) { const m = 7 * 60 + k * 10; s += `<span>${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}</span>`; } return s; };
+      ru.innerHTML = `<div class="rl l"><div class="rl-in">${col()}</div><i class="rl-mk"></i></div><div class="rl r"><div class="rl-in">${col()}</div><i class="rl-mk"></i></div>`;
+      document.body.append(ru);
+      const ins = ru.querySelectorAll('.rl-in');
+      const upd = () => { const max = document.documentElement.scrollHeight - innerHeight || 1; const p = scrollY / max; const h = ins[0].scrollHeight - innerHeight * .5; ins.forEach(el => el.style.transform = `translate3d(0,${-p * h}px,0)`); };
+      addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+    }
+
+    // Menú: la barra se despliega en tarjeta
     const btn = hdr.querySelector('.menu-btn');
+    const cap = menu.querySelector('#menuCap');
+    const showImg = i => { menu.querySelectorAll('.m-img img').forEach(im => im.classList.toggle('on', im.dataset.i === String(i))); cap.textContent = MENU[i].cap; };
+    const openSub = i => {
+      menu.querySelectorAll('[data-sub]').forEach(b => { const on = b.dataset.sub === String(i); b.setAttribute('aria-expanded', on); b.closest('li').classList.toggle('sub-on', on); });
+      menu.querySelectorAll('[data-sub-of]').forEach(u => u.classList.toggle('on', u.dataset.subOf === String(i)));
+      menu.classList.toggle('has-sub', i !== null);
+    };
     const toggle = (open) => {
       menu.classList.toggle('open', open);
+      document.documentElement.classList.toggle('menu-open', open);
       btn.setAttribute('aria-expanded', open);
       btn.querySelector('.txt').textContent = open ? 'Cerrar' : 'Menú';
-      const bars = btn.querySelectorAll('.bars i');
-      bars[0].style.transform = open ? 'translateY(2.25px) rotate(45deg)' : '';
-      bars[1].style.transform = open ? 'translateY(-2.25px) rotate(-45deg)' : '';
-      document.body.style.overflow = open ? 'hidden' : '';
+      btn.querySelector('.sr').textContent = open ? 'Cerrar menú' : 'Abrir menú';
+      if (!open) openSub(null);
       if (window.__lenis) open ? window.__lenis.stop() : window.__lenis.start();
     };
     btn.addEventListener('click', () => toggle(!menu.classList.contains('open')));
+    menu.addEventListener('click', e => { if (e.target === menu) toggle(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
-    menu.querySelectorAll('.list a[data-i]').forEach(a => a.addEventListener('mouseenter', () => {
-      const i = a.dataset.i;
-      menu.querySelectorAll('.preview img').forEach(im => im.classList.toggle('on', im.dataset.i === i));
-      menu.querySelector('#menuCap').textContent = PAGES[i][3];
-    }));
+    menu.querySelectorAll('.m-list li').forEach(li => li.addEventListener('mouseenter', () => showImg(li.dataset.i)));
+    menu.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => { const on = b.getAttribute('aria-expanded') === 'true'; openSub(on ? null : b.dataset.sub); showImg(b.dataset.sub); }));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setTimeout(() => toggle(false), 50)));
 
-    // Ocultar cabecera al bajar
+    // La barra se oculta al bajar y vuelve al subir
     let last = 0;
     window.addEventListener('scroll', () => {
       const y = window.scrollY;
       hdr.classList.toggle('scrolled', y > 40);
-      hdr.classList.toggle('hide', y > last && y > 300 && !menu.classList.contains('open'));
       last = y;
     }, { passive: true });
   }
@@ -432,7 +473,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    chrome(); curtain(); splitWords(); splitLines(); readout(); tabs(); orbSection(); billing(); forms(); cursor();
+    chrome(); curtain(); splitWords(); splitLines(); readout(); tabs(); orbSection(); billing(); forms();
     if (document.readyState === 'complete') animate(); else window.addEventListener('load', animate);
   });
 })();
