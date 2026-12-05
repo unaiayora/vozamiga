@@ -485,7 +485,7 @@ main,.ftr,.git{position:relative;z-index:1}
 }
 
 /* Chips del móvil fuera de la pantalla */
-.chip-f.f1{left:-4%!important;top:4%!important}
+.chip-f.f1{left:-4%!important;top:16%!important}
 .chip-f.f2{right:-8%!important;left:auto!important;top:auto!important;bottom:22%!important}
 .chip-f.f3{left:-2%!important;bottom:4%!important}
 
@@ -551,3 +551,17 @@ html.va-settle :is(body>main,body>.desk,body>.ftr,body>.git){transition:transfor
 
 /* Tipografía: cifras de ancho fijo para relojes y contadores, y etiquetas algo más abiertas */
 html{font-variant-numeric:tabular-nums}
+
+/* ============ Marca: «Voz» fina en blanco + «Amiga» en coral, sin mayúsculas ============ */
+.wm{text-transform:none!important;letter-spacing:-.015em;white-space:nowrap}
+.wm-v{font-weight:300;color:#fff}
+.wm-a{font-weight:600;color:var(--coral)}
+.logo .wm{font-size:1.12em}
+.sc-title{text-transform:none!important;letter-spacing:-.03em;line-height:1.02!important;bottom:-.02em!important}
+.sc-title .wm-v{font-weight:200}
+.sc-title .wm-a{font-weight:500}
+.f-giant{text-transform:none!important;letter-spacing:-.035em}
+.f-giant .wm-v{font-weight:200}
+.f-giant .wm-a{font-weight:500}
+.flow-waves{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;mix-blend-mode:screen}
+@media (max-width:640px){.chip-f.f1{top:-4%!important;left:-2%!important}}

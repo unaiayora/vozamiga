@@ -254,5 +254,71 @@
     })();
   }
 
-  document.addEventListener('DOMContentLoaded', () => { particles(); scene(); carousel(); subHero(); reveals(); flow(); });
+
+  /* ---------- Fondo vivo tras la escena ----------
+     Ondas de voz que fluyen como corrientes marinas, anillos tipo sónar y luces que derivan.
+     Aparece al terminar la escena de inicio (en subpáginas, desde el principio) y se mueve con el scroll. */
+  function waves() {
+    if (reduced) return;
+    const cv = document.createElement('canvas'); cv.className = 'flow-waves'; cv.setAttribute('aria-hidden', 'true');
+    document.body.prepend(cv);
+    const c = cv.getContext('2d'); let W, H, d;
+    const rs = () => { d = Math.min(1.5, devicePixelRatio || 1); W = cv.width = innerWidth * d; H = cv.height = innerHeight * d; };
+    rs(); addEventListener('resize', rs);
+    const scene = $('.s-scene');
+    const LINES = Array.from({ length: 7 }, (_, i) => ({ y: .18 + i * .11, a: .03 + Math.random() * .035, f: 1.2 + Math.random() * 1.6, s: .00012 + Math.random() * .00014, ph: Math.random() * 6.28, w: i % 3 }));
+    const COLS = [[255, 122, 92], [90, 190, 200], [150, 130, 255]];
+    let vel = 0, lastY = scrollY, sm = 0;
+    (function loop(t) {
+      requestAnimationFrame(loop);
+      const y = scrollY; vel += (Math.abs(y - lastY) - vel) * .08; lastY = y;
+      // Visibilidad: tras la escena de inicio
+      let vis = 1;
+      if (scene) { const end = scene.offsetTop + scene.offsetHeight - innerHeight * 1.6; vis = Math.min(1, Math.max(0, (y - end) / (innerHeight * .8))); }
+      cv.style.opacity = vis.toFixed(3);
+      if (vis <= 0) return;
+      sm += (y - sm) * .1;
+      const amp = 1 + Math.min(2.2, vel / 18);   // al bajar rápido, la «voz» se anima
+      c.clearRect(0, 0, W, H);
+      // Anillos tipo sónar desde un punto que deriva con el scroll
+      const cx = W * (.72 + .18 * Math.sin(sm / 2600)), cy = H * (.35 + .25 * Math.cos(sm / 3100));
+      for (let k = 0; k < 9; k++) {
+        const ph = ((t / 9000) + k / 9) % 1, R = (60 + ph * Math.max(W, H) * .75);
+        c.strokeStyle = `rgba(255,255,255,${(1 - ph) * .07})`; c.lineWidth = 1 * d;
+        c.beginPath(); c.arc(cx, cy, R, 0, 6.29); c.stroke();
+      }
+      // Corrientes / ondas de voz
+      LINES.forEach((L, i) => {
+        const col = COLS[L.w], base = ((L.y * H - sm * d * (.12 + i * .03)) % (H * 1.2) + H * 1.2) % (H * 1.2) - H * .1;
+        const g = c.createLinearGradient(0, 0, W, 0);
+        g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(.3, `rgba(${col},.32)`); g.addColorStop(.7, `rgba(${col},.22)`); g.addColorStop(1, `rgba(${col},0)`);
+        for (let r = 0; r < 3; r++) {
+          c.beginPath();
+          for (let x = 0; x <= W; x += 14 * d) {
+            const u = x / W;
+            const yy = base + Math.sin(u * L.f * 6.28 + t * L.s * 6.28 + L.ph + r * .35) * H * L.a * amp * (1 - r * .22)
+              + Math.sin(u * 13 + t * .0009 + i) * H * .006 * amp;
+            x ? c.lineTo(x, yy) : c.moveTo(x, yy);
+          }
+          c.strokeStyle = g; c.globalAlpha = r ? .45 : 1; c.lineWidth = (r ? .8 : 1.4) * d; c.stroke();
+        }
+        c.globalAlpha = 1;
+      });
+      // Luces que derivan
+      for (let k = 0; k < 5; k++) {
+        const lx = W * (.5 + .45 * Math.sin(t / (14000 + k * 3000) + k * 2)), ly = H * (.5 + .42 * Math.cos(t / (17000 + k * 2500) + k));
+        const col = COLS[k % 3], R = Math.min(W, H) * (.22 + k * .03);
+        const lg = c.createRadialGradient(lx, ly, 0, lx, ly, R); lg.addColorStop(0, `rgba(${col},.07)`); lg.addColorStop(1, `rgba(${col},0)`);
+        c.fillStyle = lg; c.fillRect(lx - R, ly - R, R * 2, R * 2);
+      }
+    })(0);
+  }
+
+  // Hora real en la barra de estado de los teléfonos
+  function devClock() {
+    const set = () => { const d = new Date(); document.querySelectorAll('[data-dv-time]').forEach(e => { e.textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }); };
+    set(); setInterval(set, 20000);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => { particles(); scene(); carousel(); subHero(); reveals(); flow(); waves(); devClock(); });
 })();

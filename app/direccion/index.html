@@ -5,19 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VozAmiga · Dirección · Cuadro de Mando</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#070d1f">
+<meta name="theme-color" content="#0b2a45">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="direccion.css">
+<link rel="stylesheet" href="../shared/seas-app.css">
+<link rel="stylesheet" href="direccion-seas.css">
 </head>
-<body>
+<body class="sx" data-rulers="off">
 
 <!-- ============ ACCESO ============ -->
 <section class="gate" id="gate">
   <div class="gate-grid" aria-hidden="true"></div>
   <form class="gate-box" id="gateForm" autocomplete="off">
-    <div class="gate-logo"><svg viewBox="0 0 48 48"><path d="M24 5C13 5 5 12.4 5 21.6c0 5.3 2.7 10 6.9 13L10 43l9.2-5.2c1.5.3 3.1.5 4.8.5 11 0 19-7.4 19-16.7S35 5 24 5z" fill="#ff7a5c"/><g stroke="#13213f" stroke-width="2.6" stroke-linecap="round"><path d="M16 18.5v6"/><path d="M21 14.5v14"/><path d="M26 17v9"/><path d="M31 15.5v12"/></g></svg><span>VOZAMIGA<br><b>CONTROL ROOM</b></span></div>
-    <p class="gate-lbl">[ ÁREA RESTRINGIDA · EQUIPO DIRECTIVO ]</p>
-    <h1>Cuadro de Mando Integral</h1>
+    <div class="gate-logo"><svg viewBox="0 0 48 48"><path d="M24 5C13 5 5 12.4 5 21.6c0 5.3 2.7 10 6.9 13L10 43l9.2-5.2c1.5.3 3.1.5 4.8.5 11 0 19-7.4 19-16.7S35 5 24 5z" fill="#ff7a5c"/><g stroke="#13213f" stroke-width="2.6" stroke-linecap="round"><path d="M16 18.5v6"/><path d="M21 14.5v14"/><path d="M26 17v9"/><path d="M31 15.5v12"/></g></svg><span><span class="wm"><span class="wm-v">Voz</span><span class="wm-a">Amiga</span></span><small>Sala de control</small></span></div>
+    <p class="gate-lbl sx-eyebrow">Área restringida · Equipo directivo</p>
+    <h1 data-c1>Cuadro de Mando Integral</h1>
     <label for="role">Rol</label>
     <select id="role" required>
       <option value="CEO">CEO · Dirección General</option>
@@ -38,14 +40,14 @@
       <button type="button" id="fillCode">Usar código</button>
     </div>
     <p class="gate-note">Acceso de demostración para la exposición. La validación ocurre en el navegador: no es un sistema de seguridad real.</p>
-    <a href="../../index.html" class="gate-back">← volver a vozamiga.es</a>
+    <a href="../../index.html" class="sx-back back gate-back" aria-label="Volver a la web de VozAmiga"><span class="ab-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9.5 4.5 4 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ab-long">Volver a la web</span><span class="ab-short">Volver</span></a>
   </form>
 </section>
 
 <!-- ============ PANEL ============ -->
 <div class="shell" id="shell" hidden>
   <aside class="side">
-    <div class="side-logo"><svg viewBox="0 0 48 48"><path d="M24 5C13 5 5 12.4 5 21.6c0 5.3 2.7 10 6.9 13L10 43l9.2-5.2c1.5.3 3.1.5 4.8.5 11 0 19-7.4 19-16.7S35 5 24 5z" fill="#ff7a5c"/><g stroke="#13213f" stroke-width="2.6" stroke-linecap="round"><path d="M16 18.5v6"/><path d="M21 14.5v14"/><path d="M26 17v9"/><path d="M31 15.5v12"/></g></svg><span>VozAmiga<small>Control de Gestión</small></span><button class="menu-tg" id="menuTg" type="button" aria-expanded="false" aria-controls="sideNav">Menú <b>▾</b></button></div>
+    <div class="side-logo"><svg viewBox="0 0 48 48"><path d="M24 5C13 5 5 12.4 5 21.6c0 5.3 2.7 10 6.9 13L10 43l9.2-5.2c1.5.3 3.1.5 4.8.5 11 0 19-7.4 19-16.7S35 5 24 5z" fill="#ff7a5c"/><g stroke="#13213f" stroke-width="2.6" stroke-linecap="round"><path d="M16 18.5v6"/><path d="M21 14.5v14"/><path d="M26 17v9"/><path d="M31 15.5v12"/></g></svg><span><span class="wm"><span class="wm-v">Voz</span><span class="wm-a">Amiga</span></span><small>Control de Gestión</small></span><button class="menu-tg" id="menuTg" type="button" aria-expanded="false" aria-controls="sideNav">Menú <b>▾</b></button></div>
     <nav class="nav">
       <button data-tab="resumen" class="on"><i>01</i>Resumen</button>
       <button data-tab="estrategia"><i>02</i>Estrategia</button>
@@ -60,13 +62,14 @@
     <div class="nav-area" id="navArea"></div>
     <div class="side-foot">
       <div class="who" id="who"></div>
+      <a href="../../index.html" class="sx-back back side-back" aria-label="Volver a la web de VozAmiga"><span class="ab-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9.5 4.5 4 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ab-long">Volver a la web</span><span class="ab-short">Web</span></a>
       <button id="logout">Cerrar sesión</button>
     </div>
   </aside>
 
   <main class="main">
     <header class="topbar">
-      <div><span class="crumb" id="crumb">[ 01 ] RESUMEN</span><h1 id="h1">Resumen de dirección</h1></div>
+      <div><span class="crumb" id="crumb">[ 01 ] RESUMEN</span><h1 id="h1" data-c1>Resumen de dirección</h1></div>
       <div class="top-r">
         <span class="chip sim">DATOS SIMULADOS</span>
         <div class="tm" title="Máquina del tiempo: ver el CMI en meses anteriores">
@@ -211,6 +214,7 @@
 <script src="presupuesto.js"></script>
 <script src="areas.js"></script>
 <script src="direccion.js"></script>
+<script src="../shared/seas-app.js"></script>
 <script>
 /* Móvil: el menú lateral se pliega en una barra superior con botón «Menú» */
 (function () {

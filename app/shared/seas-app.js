@@ -108,9 +108,16 @@
     });
   }
 
+
+  // Hora real en la barra de estado de los teléfonos
+  function devClock() {
+    const set = () => { const d = new Date(); document.querySelectorAll('[data-dv-time]').forEach(e => { e.textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }); };
+    set(); setInterval(set, 20000);
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('sx');
-    particles(); curtain(); firstWord();
+    particles(); curtain(); firstWord(); devClock();
     if (document.body.dataset.rulers !== 'off') rulers();
   });
   window.VA_SX = { LOGO };

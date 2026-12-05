@@ -135,3 +135,10 @@ html{font-variant-numeric:tabular-nums}
   .hdr-back{display:grid!important;place-items:center;color:#fff}
   .hdr-back svg{width:18px;height:18px}
 }
+
+/* Marca: «Voz» fina en blanco + «Amiga» en coral, sin mayúsculas */
+.wm{text-transform:none!important;letter-spacing:-.015em;white-space:nowrap}
+.wm-v{font-weight:300;color:#fff}
+.wm-a{font-weight:600;color:var(--coral)}
+.sx-logo{text-transform:none;letter-spacing:0;font-size:1.2rem}
+.sx-logo .wm-s{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-left:8px;padding-left:8px;border-left:1px solid rgba(255,255,255,.2)}

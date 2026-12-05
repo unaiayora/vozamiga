@@ -14,7 +14,7 @@
 
   if (window.Chart) {
     Chart.defaults.color = 'rgba(233,228,218,.6)';
-    Chart.defaults.font.family = "'Nunito Sans', sans-serif";
+    Chart.defaults.font.family = "'DM Sans', sans-serif";
     Chart.defaults.borderColor = 'rgba(251,243,230,.08)';
   }
 
@@ -220,19 +220,19 @@
     const order = ['F', 'C', 'P', 'A'];
     const pos = {};
     let html = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="rgba(233,228,218,.55)"/></marker></defs>`;
-    html += `<text x="${LEFT}" y="26" fill="#ff7a5c" font-family="JetBrains Mono" font-size="11" letter-spacing="1.5">VISIÓN 2030 · REFERENCIA EN ESPAÑA EN COMPAÑÍA Y CUIDADO PREVENTIVO POR VOZ</text>`;
+    html += `<text x="${LEFT}" y="26" fill="#ff7a5c" font-family="Outfit" font-size="11" letter-spacing="1.5">VISIÓN 2030 · REFERENCIA EN ESPAÑA EN COMPAÑÍA Y CUIDADO PREVENTIVO POR VOZ</text>`;
     order.forEach((p, bi) => {
       const y0 = TOP + bi * BAND;
       html += `<rect x="0" y="${y0}" width="${W}" height="${BAND - 10}" rx="16" fill="${bi % 2 ? 'rgba(251,243,230,.025)' : 'rgba(251,243,230,.045)'}"/>`;
-      html += `<text x="22" y="${y0 + BAND / 2 - 2}" fill="#e9e4da" font-family="Fredoka" font-size="19">${PERSPECTIVAS[p].split(' ')[0]}</text>`;
+      html += `<text x="22" y="${y0 + BAND / 2 - 2}" fill="#e9e4da" font-family="Outfit" font-size="19">${PERSPECTIVAS[p].split(' ')[0]}</text>`;
       const q = [['¿CÓMO NOS VEN', 'LOS SOCIOS?'], ['¿CÓMO NOS VEN', 'LOS CLIENTES?'], ['¿EN QUÉ DEBEMOS', 'SER EXCELENTES?'], ['¿CÓMO SEGUIMOS', 'MEJORANDO?']][bi];
-      html += `<text x="22" y="${y0 + BAND / 2 + 18}" fill="rgba(233,228,218,.45)" font-family="JetBrains Mono" font-size="9" letter-spacing="1"><tspan x="22">${q[0]}</tspan><tspan x="22" dy="13">${q[1]}</tspan></text>`;
+      html += `<text x="22" y="${y0 + BAND / 2 + 18}" fill="rgba(233,228,218,.45)" font-family="Outfit" font-size="9" letter-spacing="1"><tspan x="22">${q[0]}</tspan><tspan x="22" dy="13">${q[1]}</tspan></text>`;
       const objs = MAP.filter(o => o.p === p);
       const gap = 16, nodeW = Math.min(200, (W - LEFT - 20 - gap * (objs.length - 1)) / objs.length);
       const total = objs.length * nodeW + (objs.length - 1) * gap;
       const x0 = LEFT + (W - LEFT - 20 - total) / 2;
       const yN = y0 + (p === 'C' ? 62 : 48);
-      if (p === 'C') html += `<g><rect x="${LEFT}" y="${y0 + 14}" width="${W - LEFT - 20}" height="30" rx="15" fill="rgba(255,122,92,.12)" stroke="#ff7a5c" stroke-opacity=".5"/><text x="${LEFT + (W - LEFT - 20) / 2}" y="${y0 + 34}" text-anchor="middle" fill="#ff9a7f" font-family="JetBrains Mono" font-size="11" letter-spacing="1.5">PROPUESTA DE VALOR · INTIMIDAD CON EL CLIENTE · compañía cercana + tranquilidad familiar + privacidad</text></g>`;
+      if (p === 'C') html += `<g><rect x="${LEFT}" y="${y0 + 14}" width="${W - LEFT - 20}" height="30" rx="15" fill="rgba(255,122,92,.12)" stroke="#ff7a5c" stroke-opacity=".5"/><text x="${LEFT + (W - LEFT - 20) / 2}" y="${y0 + 34}" text-anchor="middle" fill="#ff9a7f" font-family="Outfit" font-size="11" letter-spacing="1.5">PROPUESTA DE VALOR · INTIMIDAD CON EL CLIENTE · compañía cercana + tranquilidad familiar + privacidad</text></g>`;
       objs.forEach((o, i) => { pos[o.id] = { x: x0 + i * (nodeW + gap), y: yN, w: nodeW, h: p === 'C' ? 112 : 120 }; });
     });
     // flechas
@@ -256,10 +256,10 @@
       html += `<g class="node" data-id="${o.id}" tabindex="0" role="button" aria-label="${o.id} ${o.nombre}">
         <rect class="box" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="14" fill="#0c1530" stroke="${SEECOLOR[s]}" stroke-width="1.4" ${o.orig ? '' : 'stroke-dasharray="5 4"'}/>
         <rect x="${p.x + 12}" y="${p.y + p.h - 10}" width="${p.w - 24}" height="3" rx="1.5" fill="${LINE_COLOR[o.linea]}" opacity=".85"/>
-        <text x="${p.x + 12}" y="${p.y + 20}" fill="#ff7a5c" font-family="JetBrains Mono" font-size="10" letter-spacing="1">${o.id}${o.orig ? '' : ' · PROPUESTA'}</text>
+        <text x="${p.x + 12}" y="${p.y + 20}" fill="#ff7a5c" font-family="Outfit" font-size="10" letter-spacing="1">${o.id}${o.orig ? '' : ' · PROPUESTA'}</text>
         <circle cx="${p.x + p.w - 16}" cy="${p.y + 16}" r="6" fill="${SEECOLOR[s]}"/>
-        ${lines.map((l, i) => `<text x="${p.x + 12}" y="${p.y + 42 + i * 17}" fill="#e9e4da" font-family="Nunito Sans" font-weight="700" font-size="13.5">${l}</text>`).join('')}
-        <text x="${p.x + 12}" y="${p.y + p.h - 18}" fill="rgba(233,228,218,.5)" font-family="JetBrains Mono" font-size="9.5">${fv(o, realOf(o))} / ${o.metaTxt.length > 16 ? fv(o, VA.metaPeriodo(o, mesView)) : o.metaTxt}</text>
+        ${lines.map((l, i) => `<text x="${p.x + 12}" y="${p.y + 42 + i * 17}" fill="#e9e4da" font-family="DM Sans" font-weight="700" font-size="13.5">${l}</text>`).join('')}
+        <text x="${p.x + 12}" y="${p.y + p.h - 18}" fill="rgba(233,228,218,.5)" font-family="Outfit" font-size="9.5">${fv(o, realOf(o))} / ${o.metaTxt.length > 16 ? fv(o, VA.metaPeriodo(o, mesView)) : o.metaTxt}</text>
       </g>`;
     });
     svg.innerHTML = html;

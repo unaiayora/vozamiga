@@ -100,4 +100,22 @@
 }
 @media print{.sx-hdr,.sx-rulers,.seas-fx,.curtain{display:none!important}}
 @media print{body.sx{background:#fff!important;color:#13213f}}
-@media (min-width:901px){.desk{padding:92px 8vw 30px;align-items:start}.phone{position:sticky;top:92px}.phone{height:min(780px,calc(100svh - 120px))}}
+@media (min-width:901px){.desk{padding:92px 8vw 30px;align-items:start}}
+.login-top h2>span:not(.wm){color:#fff;font-size:.55em;letter-spacing:.2em;opacity:.75}
+
+/* Teléfono realista (marco en assets/css/device.css) */
+@media (min-width:901px){
+  .dv-wrap{position:sticky;top:92px;align-self:start}
+  .dv-wrap .phone{position:relative;width:384px;height:min(790px,calc(100svh - 120px));border-radius:47px;box-shadow:none}
+  .dv-wrap .tabbar{bottom:24px}
+  .dv-wrap .views{padding-bottom:110px}
+}
+.dv-wrap .phone:not(.dark){background:var(--bg)}
+.dv-wrap .phone:not(.dark) .dv-status{color:#fff}
+.dv-wrap .phone .sx-back.in-phone{top:58px}
+@media (max-width:900px){
+  .dv-wrap{padding:0;border-radius:0;background:none;box-shadow:none}
+  .dv-wrap::before,.dv-wrap::after,.dv-wrap .dv-b,.dv-wrap .dv-island,.dv-wrap .dv-glare,.dv-wrap .dv-home,.dv-wrap .dv-status{display:none}
+  .dv-wrap .phone{border-radius:0}
+  .dv-wrap .phone .sx-back.in-phone{top:14px}
+}

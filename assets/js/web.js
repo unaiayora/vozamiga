@@ -43,7 +43,7 @@
     hdr.innerHTML = `
       <div class="hdr-bar">
         <button class="hb menu-btn" type="button" aria-expanded="false" aria-controls="menu">${ICO.menu}${ICO.close}<span class="txt">Menú</span><span class="sr">Abrir menú</span></button>
-        <a href="index.html" class="logo" aria-label="VozAmiga, inicio">${LOGO}<span>VozAmiga<small>Siempre al otro lado</small></span></a>
+        <a href="index.html" class="logo" aria-label="VozAmiga, inicio">${LOGO}<span><span class="wm"><span class="wm-v">Voz</span><span class="wm-a">Amiga</span></span><small>Siempre al otro lado</small></span></a>
         <a class="hb contact" href="contacto.html"><span class="txt">Contacto</span>${ICO.arrow}${ICO.mail}</a>
       </div>`;
     document.body.prepend(hdr);
@@ -88,7 +88,7 @@
           <a href="app/carmen/index.html">Probar a Carmen</a><a href="app/familia/index.html">Acceso familias</a><a href="app/direccion/index.html">Área equipo</a></div>
         <div class="f-pair r"><span class="f-lbl">Contacto:</span><p><a href="mailto:hola@vozamiga.es">hola@vozamiga.es</a><br><a href="tel:+34900000000">900 000 000</a></p></div>
       </div>
-      <div class="f-giant" aria-hidden="true"><span class="c">Voz</span>Amiga</div>
+      <div class="f-giant" aria-hidden="true"><span class="wm"><span class="wm-v">Voz</span><span class="wm-a">Amiga</span></span></div>
       <div class="f-bottom">
         <span>© 2026 VozAmiga. Proyecto académico · Universidad de Zaragoza</span>
         <a href="privacidad.html">Política de privacidad</a>

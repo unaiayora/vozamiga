@@ -1,0 +1,69 @@
+/* Dirección · sala de control con el estilo de la web:
+   azul profundo, paneles de cristal, títulos finos en mayúsculas y píldoras con brillo coral. */
+:root{--bg:#0a1d3a;--bg2:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--txt:#fff;--mut:rgba(255,255,255,.6)}
+body.sx{color:var(--txt);font-size:15px}
+.gate,.shell{position:relative;z-index:2}
+select option{background:#0a1d3a;color:#fff}
+
+/* ---------- Acceso ---------- */
+.gate{background:none}
+.gate::after{background:radial-gradient(55% 55% at 50% 50%,transparent,rgba(6,10,34,.9) 85%)}
+.gate-grid{opacity:.35;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px)}
+.gate-box{background:rgba(6,14,36,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--sx-line);border-radius:28px;padding:34px;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)}
+.gate-logo{font-family:var(--f-title);font-size:1.6rem;letter-spacing:0;line-height:1}
+.gate-logo small{display:block;margin-top:6px;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.gate-lbl{letter-spacing:.06em}
+.gate h1{font-family:var(--f-title);font-weight:300;text-transform:uppercase;font-size:2.1rem;line-height:1;letter-spacing:0}
+.gate select,.gate input{background:rgba(0,0,0,.22);border-color:var(--line2);color:#fff}
+.gate button[type=submit]{background:rgba(255,122,92,.2);color:#fff;border-radius:51px;font-family:var(--f-mono);font-weight:400;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 4px 12px rgba(0,0,0,.25),var(--glow);transition:background .4s}
+.gate button[type=submit]:hover{background:rgba(255,122,92,.35)}
+.gate-code{background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.gate-code button,.gate .gate-code button{background:rgba(255,122,92,.18)!important;color:#fff!important;box-shadow:inset 0 0 10px 2px var(--coral)}
+.gate-back.sx-back{justify-self:start;margin-top:6px;font-size:.8rem}
+
+/* ---------- Estructura ---------- */
+.side{background:rgba(0,0,0,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-right:1px solid var(--line)}
+.side-logo{font-size:1.4rem;font-weight:400}
+.side-logo small{margin-top:4px;letter-spacing:.14em}
+.nav button{font-weight:500;border-radius:40px;padding:10px 14px}
+.nav button i{font-family:var(--f-mono)}
+.nav button.on{background:rgba(255,122,92,.14);box-shadow:inset 0 0 14px 2px rgba(255,122,92,.55);color:#fff}
+.nav button.on::before{display:none}
+.side-foot{gap:12px}
+.side-back.sx-back{font-size:.74rem;justify-self:start}
+.topbar{border-bottom-color:var(--line)}
+.topbar h1{font-family:var(--f-title);font-weight:300;text-transform:uppercase;font-size:clamp(1.8rem,3vw,2.8rem);line-height:1;letter-spacing:0}
+.crumb{letter-spacing:.06em}
+.chip{border-color:var(--line2);background:rgba(0,0,0,.12)}
+.chip.sim{box-shadow:inset 0 0 10px 1px rgba(242,179,61,.5);border-color:transparent}
+.tm{background:rgba(0,0,0,.15);border-radius:40px}
+.tm-play{box-shadow:inset 0 0 10px 2px var(--coral)}
+
+/* ---------- Paneles de cristal ---------- */
+.panel,.sem-card,.kpi{background:var(--bg2);border-color:var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px;
+  box-shadow:0 24px 50px -36px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+.kpi:hover{border-color:rgba(255,122,92,.45);box-shadow:0 24px 50px -36px rgba(0,0,0,.8),inset 0 0 18px 2px rgba(255,122,92,.25)}
+.kpi.bad{border-color:transparent;box-shadow:inset 0 0 18px 3px rgba(229,72,77,.65)}
+.p-h b{font-family:var(--f-title);font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.kpi .k-v,.sem-card .big{font-family:var(--f-title);font-weight:300}
+.devs li{background:rgba(255,255,255,.03);border-radius:16px}
+
+/* ---------- Botones ---------- */
+.btn{background:rgba(255,122,92,.2);color:#fff;border-radius:51px;font-family:var(--f-mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem;
+  box-shadow:0 4px 10px rgba(0,0,0,.2),var(--glow);transition:background .4s,box-shadow .4s}
+.btn:hover{background:rgba(255,122,92,.34);box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 0 22px 8px var(--coral)}
+.btn.ghost{background:rgba(0,0,0,.12);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.sm{font-size:.7rem}
+
+/* Ventanas emergentes con fondo sólido para leerse bien */
+.modal{background:#0c2240;border-color:var(--line2);border-radius:24px;box-shadow:0 40px 90px -30px rgba(0,0,0,.9)}
+.modal h3{font-weight:300;text-transform:uppercase}
+
+@media (max-width:900px){
+  .side{background:rgba(6,14,36,.9)}
+}
+@media print{
+  body.sx{background:#fff!important;color:#111}
+  .seas-fx,.curtain,.sx-back{display:none!important}
+}
